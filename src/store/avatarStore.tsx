@@ -143,8 +143,16 @@ export const AvatarProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   const setCustomAvatar = (uri: string | null, metadata: any | null) => {
     setAvatarUri(uri);
     setAvatarMetadata(metadata);
+    if (metadata?.detectedSize) {
+      const validSizes: Size[] = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
+      const detected = String(metadata.detectedSize).toUpperCase() as Size;
+      if (validSizes.includes(detected)) {
+        setSize(detected);
+        return;
+      }
+    }
     if (metadata && metadata.sizeCode) {
-      // Auto-select best sizing group matching custom profiling
+      // Fallback sizing group matching when detectedSize is absent
       const mapping: Record<string, Size> = {
         S: 'S',
         M: 'M',

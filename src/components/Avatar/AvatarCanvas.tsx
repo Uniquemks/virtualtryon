@@ -83,9 +83,17 @@ const SimplePatch: React.FC<{
   }
   
   
-  const hasMask = typeof patch.maskBottom === 'number';
-  const maskHeight = hasMask ? `${100 - patch.maskBottom}%` : '100%';
-  const imgHeight = hasMask ? `${100 / (1 - patch.maskBottom/100)}%` : '100%';
+  const hasMaskBottom = typeof patch.maskBottom === 'number';
+  const hasMaskTop = typeof patch.maskTop === 'number';
+  const maskBottomVal = hasMaskBottom ? (patch.maskBottom ?? 0) : 0;
+  const maskTopVal = hasMaskTop ? (patch.maskTop ?? 0) : 0;
+  const hasMask = hasMaskBottom || hasMaskTop;
+
+  const visibleRatio = hasMask ? Math.max(0.01, (100 - maskBottomVal - maskTopVal) / 100) : 1;
+  const maskHeight = hasMask ? `${100 - maskBottomVal - maskTopVal}%` : '100%';
+  const maskTopPercent = hasMaskTop ? `${maskTopVal}%` : '0%';
+  const imgHeight = hasMask ? `${100 / visibleRatio}%` : '100%';
+  const imgTopPercent = hasMaskTop ? `-${maskTopVal / visibleRatio}%` : '0%';
 
   return (
     <View style={customStyle ? customStyle : {
@@ -102,13 +110,14 @@ const SimplePatch: React.FC<{
         ...(patch.scaleX ? [{ scaleX: patch.scaleX }] : []),
       ]
     }} pointerEvents="none">
-      <View style={{ width: '100%', height: maskHeight as any, overflow: 'hidden' }}>
+      <View style={{ width: '100%', height: maskHeight as any, top: maskTopPercent as any, overflow: 'hidden' }}>
         <Image 
           source={patch.source}
           fadeDuration={0}
           style={{
             width: '100%',
             height: imgHeight as any,
+            top: imgTopPercent as any,
             ...((isDebugBox && borderColor !== 'transparent') || isAlignmentDebug ? { borderWidth: 1, borderColor } : {})
           }}
           resizeMode="contain"
@@ -386,7 +395,7 @@ const AvatarCanvas = () => {
     }
 
     if (Object.keys(activeOutfit).length > 0) {
-      const hasJacket = !!(activeOutfit.jacket || activeOutfit.coat);
+      const hasJacket = !!(activeOutfit.jacket || activeOutfit.coat || activeOutfit.sweater);
       ['tshirt', 'shirt', 'trouser', 'shorts', 'sweater', 'coat', 'jacket', 'tie', 'scarf', 'shoes', 'cap', 'bag', 'watch', 'glasses'].forEach(category => {
         const garment = activeOutfit[category];
         if (garment) {
@@ -438,6 +447,26 @@ const AvatarCanvas = () => {
         };
         const aOrder = TSHIRT_ORDER[a.part] || 50;
         const bOrder = TSHIRT_ORDER[b.part] || 50;
+        return aOrder - bOrder;
+      }
+
+      // Enforce user's exact Shirt sequence for identical z-index tie-breaking:
+      // 1 back, 2 cuff, 3 back_sleeve, 4 torso, 5 tummy, 6 buttons, 7 shoulder, 8 sleeve, 9 collar
+      if (a.category === 'shirt' && b.category === 'shirt') {
+        const SHIRT_ORDER: Record<string, number> = {
+          back: 1,
+          cuff: 2,
+          back_cuff: 2,
+          back_sleeve: 3,
+          torso: 4,
+          tummy: 5,
+          buttons: 6,
+          shoulder: 7,
+          sleeve: 8,
+          collar: 9,
+        };
+        const aOrder = SHIRT_ORDER[a.part] || 50;
+        const bOrder = SHIRT_ORDER[b.part] || 50;
         return aOrder - bOrder;
       }
 

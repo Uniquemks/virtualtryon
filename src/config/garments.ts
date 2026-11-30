@@ -6,7 +6,7 @@ export enum RenderLayer {
   SHIRT = 200,
   WATCH = 200,
   SHIRT_SLEEVE = 215,
-  TIE = 210,
+  TIE = 226,
   SWEATER = 220,
   SCARF = 230,
   JACKET = 240,

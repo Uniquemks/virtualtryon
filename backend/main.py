@@ -247,6 +247,134 @@ def process_image(
         body_ratio = user_shoulder_w / max(1, user_torso_h)
         
         tummy_ratio = user_hip_w / max(1, user_shoulder_w)
+
+        def detect_body_size_from_photo() -> tuple[str, dict]:
+            """
+            Analyze user's uploaded photo (pose landmarks + foreground silhouette across shoulders,
+            chest, midsection/tummy, and arms) to classify into S, M, L, XL, or XXL.
+            """
+            metrics = {
+                "shoulder_w": float(user_shoulder_w),
+                "hip_w": float(user_hip_w),
+                "torso_h": float(user_torso_h),
+                "body_ratio": float(body_ratio),
+                "tummy_ratio": float(tummy_ratio),
+            }
+            hips_visible = (
+                lms[23].visibility >= 0.5
+                and lms[24].visibility >= 0.5
+                and (hip_mid[1] - shoulder_mid[1]) >= user_shoulder_w * 0.5
+            )
+
+            waist_to_torso = None
+            tummy_to_torso = None
+            chest_to_torso = None
+            arm_to_shoulder = None
+
+            try:
+                seg = get_image_segmenter()
+                seg_res = seg.segment(mp_image)
+                if seg_res.confidence_masks and len(seg_res.confidence_masks) > 0:
+                    fg_mask = seg_res.confidence_masks[0].numpy_view() > 0.5
+                    cx = int((lms[11].x + lms[12].x + lms[23].x + lms[24].x) * 0.25 * width)
+                    cx = max(0, min(width - 1, cx))
+                    sy = shoulder_mid[1]
+                    th = max(1.0, float(user_torso_h))
+
+                    def torso_run_width(y_pos: int) -> float | None:
+                        if y_pos < 0 or y_pos >= height:
+                            return None
+                        row = fg_mask[y_pos, :]
+                        if not row[cx]:
+                            # Search nearby horizontally in case of slight lean
+                            hits = np.where(row[max(0, cx - 25):min(width, cx + 26)])[0]
+                            if len(hits) == 0:
+                                return None
+                            seed = max(0, cx - 25) + int(hits[len(hits) // 2])
+                        else:
+                            seed = cx
+                        left = seed
+                        while left > 0 and row[left - 1]:
+                            left -= 1
+                        right = seed
+                        while right < width - 1 and row[right + 1]:
+                            right += 1
+                        run_w = float(right - left + 1)
+                        # Clamp extreme values if arms are pressed tightly against torso
+                        if run_w > user_shoulder_w * 1.45:
+                            return None
+                        return run_w
+
+                    chest_w = torso_run_width(int(sy + 0.28 * th))
+                    tummy_w = torso_run_width(int(sy + 0.65 * th))
+                    waist_w = torso_run_width(int(sy + 0.85 * th))
+
+                    if chest_w is not None:
+                        chest_to_torso = chest_w / th
+                        metrics["chest_to_torso"] = round(chest_to_torso, 3)
+                    if tummy_w is not None:
+                        tummy_to_torso = tummy_w / th
+                        metrics["tummy_to_torso"] = round(tummy_to_torso, 3)
+                    if waist_w is not None:
+                        waist_to_torso = waist_w / th
+                        metrics["waist_to_torso"] = round(waist_to_torso, 3)
+
+                    # Measure upper-arm thickness near shoulder-elbow midpoint when visible
+                    if lms[13].visibility >= 0.5 and lms[11].visibility >= 0.5:
+                        arm_y = int((lms[11].y + lms[13].y) * 0.5 * height)
+                        arm_x = int((lms[11].x + lms[13].x) * 0.5 * width)
+                        if 0 <= arm_y < height and 0 <= arm_x < width and fg_mask[arm_y, arm_x]:
+                            row = fg_mask[arm_y, :]
+                            al, ar = arm_x, arm_x
+                            while al > 0 and row[al - 1]:
+                                al -= 1
+                            while ar < width - 1 and row[ar + 1]:
+                                ar += 1
+                            arm_w = float(ar - al + 1)
+                            if arm_w < user_shoulder_w * 0.55:
+                                arm_to_shoulder = arm_w / max(1.0, user_shoulder_w)
+                                metrics["arm_to_shoulder"] = round(arm_to_shoulder, 3)
+            except Exception as seg_err:
+                print(f"Size detection segmentation fallback: {seg_err}")
+
+            # Score against calibrated preset body proportions:
+            # S:   waist_w/th ~ 0.624, tummy_w/th ~ 0.662, tummy_ratio ~ 0.63
+            # M:   waist_w/th ~ 0.706, tummy_w/th ~ 0.699, tummy_ratio ~ 0.69
+            # L:   waist_w/th ~ 0.753, tummy_w/th ~ 0.709, tummy_ratio ~ 0.74
+            # XL:  waist_w/th ~ 0.813, tummy_w/th ~ 0.712, tummy_ratio ~ 0.80
+            # XXL: waist_w/th ~ 0.841, tummy_w/th ~ 0.727, tummy_ratio ~ 0.86
+            if hips_visible and waist_to_torso is not None:
+                # Blend silhouette midsection ratio with landmark hip/shoulder ratio
+                score = 0.65 * waist_to_torso + 0.35 * tummy_ratio
+            elif hips_visible and tummy_to_torso is not None:
+                score = 0.60 * tummy_to_torso + 0.40 * tummy_ratio
+            elif hips_visible:
+                score = 0.75 * tummy_ratio + 0.25 * min(1.0, body_ratio)
+            elif chest_to_torso is not None:
+                # Upper-body-only photo fallback
+                score = 0.68 + (chest_to_torso - 0.80) * 0.5
+            else:
+                score = 0.70
+
+            if arm_to_shoulder is not None:
+                # Subtle adjustment for noticeably slim or broad arms
+                score += (arm_to_shoulder - 0.24) * 0.18
+
+            metrics["size_score"] = round(float(score), 3)
+
+            if score < 0.665:
+                return "S", metrics
+            elif score < 0.725:
+                return "M", metrics
+            elif score < 0.775:
+                return "L", metrics
+            elif score < 0.825:
+                return "XL", metrics
+            else:
+                return "XXL", metrics
+
+        detected_size, size_metrics = detect_body_size_from_photo()
+        print(f"DEBUG: Auto-detected size={detected_size} from photo metrics={size_metrics} (requested={size})")
         
         # Extract skin color from selfie image to match the face swap
         selfie_mp_image = mp.Image(image_format=mp.ImageFormat.SRGB, data=cv2.cvtColor(selfie_img, cv2.COLOR_BGR2RGB))
@@ -295,8 +423,8 @@ def process_image(
         print(f"DEBUG: shoulder_w={user_shoulder_w:.1f}, hip_w={user_hip_w:.1f}, torso_h={user_torso_h:.1f}")
         print(f"DEBUG: Calculated tummy_ratio={tummy_ratio:.3f}, body_ratio={body_ratio:.3f}")
         
-        # Standard templates mapping to match frontend preset body configuration perfectly
-        size_upper = size.upper()
+        # Standard templates mapping to match frontend preset body configuration using detected photo size
+        size_upper = detected_size.upper()
         if size_upper in ['S', 'XS']:
             leg_name = 'G/G1.webp'
             torso_name = 'F/F1.webp'
@@ -402,6 +530,8 @@ def process_image(
         ]
         
         metadata = {
+            "detectedSize": size_upper,
+            "sizeMetrics": size_metrics,
             "sizeCode": sizeCode,
             "tummyIndex": tummyIndex,
             "chestFolder": chestFolder,
