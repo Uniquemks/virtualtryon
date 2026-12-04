@@ -5838,8 +5838,8 @@ export const CLOTHING_ASSET_MAP: Record<string, any> = {
         'S': { main: { source: require('../assets/accessories/Shoes/black shoes.png'), transform: { x: 0, y: 0, scale: 1 } } },
         'M': { main: { source: require('../assets/accessories/Shoes/black shoes.png'), transform: { x: 0, y: 0, scale: 1 } } },
         'L': { main: { source: require('../assets/accessories/Shoes/black shoes.png'), transform: { x: 0, y: 0, scale: 1 } } },
-        'XL': { main: { source: require('../assets/accessories/Shoes/black shoes.png'), transform: { x: 0, y: 0, scale: 1, scaleX: 1.04 } } },
-        'XXL': { main: { source: require('../assets/accessories/Shoes/black shoes.png'), transform: { x: 0, y: 0, scale: 1, scaleX: 1.08 } } },
+        'XL': { main: { source: require('../assets/accessories/Shoes/black shoes.png'), transform: { x: 0, y: -6, scale: 1.035, scaleX: 1.03 } } },
+        'XXL': { main: { source: require('../assets/accessories/Shoes/black shoes.png'), transform: { x: 0, y: -6, scale: 1.045, scaleX: 1.065 } } },
       }
     },
     'black-shoes': {
@@ -5847,8 +5847,8 @@ export const CLOTHING_ASSET_MAP: Record<string, any> = {
         'S': { main: { source: require('../assets/accessories/Shoes/black shoes.png'), transform: { x: 0, y: 0, scale: 1 } } },
         'M': { main: { source: require('../assets/accessories/Shoes/black shoes.png'), transform: { x: 0, y: 0, scale: 1 } } },
         'L': { main: { source: require('../assets/accessories/Shoes/black shoes.png'), transform: { x: 0, y: 0, scale: 1 } } },
-        'XL': { main: { source: require('../assets/accessories/Shoes/black shoes.png'), transform: { x: 0, y: 0, scale: 1, scaleX: 1.04 } } },
-        'XXL': { main: { source: require('../assets/accessories/Shoes/black shoes.png'), transform: { x: 0, y: 0, scale: 1, scaleX: 1.08 } } },
+        'XL': { main: { source: require('../assets/accessories/Shoes/black shoes.png'), transform: { x: 0, y: -6, scale: 1.035, scaleX: 1.03 } } },
+        'XXL': { main: { source: require('../assets/accessories/Shoes/black shoes.png'), transform: { x: 0, y: -6, scale: 1.045, scaleX: 1.065 } } },
       }
     },
     'brown-shoes': {
@@ -5856,8 +5856,8 @@ export const CLOTHING_ASSET_MAP: Record<string, any> = {
         'S': { main: { source: require('../assets/accessories/Shoes/brown shoes.png'), transform: { x: 0, y: 0, scale: 1 } } },
         'M': { main: { source: require('../assets/accessories/Shoes/brown shoes.png'), transform: { x: 0, y: 0, scale: 1 } } },
         'L': { main: { source: require('../assets/accessories/Shoes/brown shoes.png'), transform: { x: 0, y: 0, scale: 1 } } },
-        'XL': { main: { source: require('../assets/accessories/Shoes/brown shoes.png'), transform: { x: 0, y: 0, scale: 1, scaleX: 1.04 } } },
-        'XXL': { main: { source: require('../assets/accessories/Shoes/brown shoes.png'), transform: { x: 0, y: 0, scale: 1, scaleX: 1.08 } } },
+        'XL': { main: { source: require('../assets/accessories/Shoes/brown shoes.png'), transform: { x: 0, y: -6, scale: 1.035, scaleX: 1.03 } } },
+        'XXL': { main: { source: require('../assets/accessories/Shoes/brown shoes.png'), transform: { x: 0, y: -6, scale: 1.045, scaleX: 1.065 } } },
       }
     },
     'red-shoes': {
@@ -5865,8 +5865,8 @@ export const CLOTHING_ASSET_MAP: Record<string, any> = {
         'S': { main: { source: require('../assets/accessories/Shoes/red shoes.png'), transform: { x: 0, y: 0, scale: 1 } } },
         'M': { main: { source: require('../assets/accessories/Shoes/red shoes.png'), transform: { x: 0, y: 0, scale: 1 } } },
         'L': { main: { source: require('../assets/accessories/Shoes/red shoes.png'), transform: { x: 0, y: 0, scale: 1 } } },
-        'XL': { main: { source: require('../assets/accessories/Shoes/red shoes.png'), transform: { x: 0, y: 0, scale: 1, scaleX: 1.04 } } },
-        'XXL': { main: { source: require('../assets/accessories/Shoes/red shoes.png'), transform: { x: 0, y: 0, scale: 1, scaleX: 1.08 } } },
+        'XL': { main: { source: require('../assets/accessories/Shoes/red shoes.png'), transform: { x: 0, y: -6, scale: 1.035, scaleX: 1.03 } } },
+        'XXL': { main: { source: require('../assets/accessories/Shoes/red shoes.png'), transform: { x: 0, y: -6, scale: 1.045, scaleX: 1.065 } } },
       }
     },
   },
@@ -5895,20 +5895,22 @@ export const CLOTHING_ASSET_MAP: Record<string, any> = {
   cap: {
     'cap': {
       'normal': {
+        'XS': { main: { source: require('../assets/accessories/cap/scap.png'), transform: { x: 0, y: -6, scale: 1.015 } } },
         'S': { main: { source: require('../assets/accessories/cap/scap.png'), transform: { x: 0, y: -6, scale: 1.015 } } },
-        'M': { main: { source: require('../assets/accessories/cap/mcap.png') } },
-        'L': { main: { source: require('../assets/accessories/cap/mcap.png') } },
-        'XL': { main: { source: require('../assets/accessories/cap/hcap.png'), transform: { x: 0, y: 8, scale: 1 } } },
-        'XXL': { main: { source: require('../assets/accessories/cap/hcap.png'), transform: { x: 0, y: 10, scale: 1 } } },
+        'M': { main: { source: require('../assets/accessories/cap/mcap.png'), transform: { x: 0, y: -6, scale: 1 } } },
+        'L': { main: { source: require('../assets/accessories/cap/mcap.png'), transform: { x: 0, y: -6, scale: 1 } } },
+        'XL': { main: { source: require('../assets/accessories/cap/hcap.png'), transform: { x: 0, y: 1, scale: 1 } } },
+        'XXL': { main: { source: require('../assets/accessories/cap/hcap.png'), transform: { x: 0, y: 2, scale: 1 } } },
       }
     },
     'red-cap': {
       'normal': {
+        'XS': { main: { source: require('../assets/accessories/cap/scap.png'), transform: { x: 0, y: -6, scale: 1.015 } } },
         'S': { main: { source: require('../assets/accessories/cap/scap.png'), transform: { x: 0, y: -6, scale: 1.015 } } },
-        'M': { main: { source: require('../assets/accessories/cap/mcap.png') } },
-        'L': { main: { source: require('../assets/accessories/cap/mcap.png') } },
-        'XL': { main: { source: require('../assets/accessories/cap/hcap.png'), transform: { x: 0, y: 8, scale: 1 } } },
-        'XXL': { main: { source: require('../assets/accessories/cap/hcap.png'), transform: { x: 0, y: 10, scale: 1 } } },
+        'M': { main: { source: require('../assets/accessories/cap/mcap.png'), transform: { x: 0, y: -6, scale: 1 } } },
+        'L': { main: { source: require('../assets/accessories/cap/mcap.png'), transform: { x: 0, y: -6, scale: 1 } } },
+        'XL': { main: { source: require('../assets/accessories/cap/hcap.png'), transform: { x: 0, y: 1, scale: 1 } } },
+        'XXL': { main: { source: require('../assets/accessories/cap/hcap.png'), transform: { x: 0, y: 2, scale: 1 } } },
       }
     }
   },
