@@ -6,6 +6,7 @@ export interface OutfitCombo {
   status?: 'READY' | 'PARTIAL' | 'COMING_SOON';
   items: {
     tshirt?: string;
+    tshirtVariant?: 'untucked' | 'buttoned_tucked';
     shirt?: string;
     variant?: 'buttoned_tucked' | 'unbuttoned_untucked';
     trouser?: string;

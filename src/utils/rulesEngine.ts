@@ -19,7 +19,7 @@ export interface OutfitSelection {
 }
 
 export interface RenderOutfit {
-  tshirt?: { id: string; variant?: 'untucked' };
+  tshirt?: { id: string; variant?: 'untucked' | 'buttoned_tucked' };
   shirt?: { id: string; variant?: 'buttoned_tucked' | 'unbuttoned_untucked' | 'untucked' | 'buttoned_tucked_tie' | 'unbuttoned_untucked_tie' };
   trouser?: { id: string; variant?: 'normal' };
   shorts?: { id: string; variant?: 'normal' };
@@ -102,7 +102,7 @@ export function resolveCombo(comboId: string | null, selectedProducts: Record<st
   };
 
   const tshirt = checkAsset('tshirt', combo.items.tshirt);
-  if (tshirt) outfit.tshirt = { id: tshirt, variant: 'untucked' };
+  if (tshirt) outfit.tshirt = { id: tshirt, variant: combo.items.tshirtVariant || 'untucked' };
 
   const shirt = checkAsset('shirt', combo.items.shirt);
   if (shirt) {

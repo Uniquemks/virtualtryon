@@ -6,9 +6,11 @@ export const warmCasual: OutfitCombo = {
   thumbnail: require('../../assets/thumbnail img for  wardrobe/WarmCasual Thumbnail.png'),
   supportedSizes: ['S', 'M', 'L', 'XL', 'XXL'],
   items: {
-    shirt: 'dawn-blue-linen-shirt',
+    shirt: 'white-linen-shirt',
     jacket: 'cream-jacket',
     trouser: 'jeans',
-    shoes: 'brown-shoes'
+    shoes: 'brown-shoes',
+    watch: 'watch',
+    glasses: 'goggles3'
   }
 };

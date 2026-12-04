@@ -129,9 +129,10 @@ export const WARDROBE_REGISTRY: WardrobeItem[] = [
   {
     id: 'grey-sweater',
     name: 'Grey Sweater',
-    category: 'shirts',
+    category: 'jackets',
     thumbnail: require('../assets/thumbnail img for  wardrobe/sweater.png'),
-    status: 'COMING_SOON'
+    status: 'READY',
+    badge: 'NEW'
   },
   {
     id: 'white-formal',

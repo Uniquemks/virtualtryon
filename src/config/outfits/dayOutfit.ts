@@ -6,9 +6,12 @@ export const dayOutfit: OutfitCombo = {
   thumbnail: require('../../assets/thumbnail img for  wardrobe/DayOutfit.png'),
   supportedSizes: ['S', 'M', 'L', 'XL', 'XXL'],
   items: {
-    tshirt: 'white-tshirt',
+    shirt: 'white-linen-shirt',
+    jacket: 'grey-sweater',
     trouser: 'jeans',
-    shoes: 'red-shoes'
+    shoes: 'red-shoes',
+    scarf: 'scarf',
+    glasses: 'goggles2'
   }
 };
 

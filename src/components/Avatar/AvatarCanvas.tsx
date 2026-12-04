@@ -1,8 +1,9 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { View, Image, StyleSheet, Text, TouchableOpacity, ActivityIndicator } from 'react-native';
 import { useAvatar } from '../../store/avatarStore';
-import { getGarmentPatches, PatchLayer, BODY_PART_MAPPING } from '../../utils/patchResolver';
+import { getGarmentPatches, PatchLayer, BODY_PART_MAPPING, SHIRT_LOOSE_HEM_ASSETS } from '../../utils/patchResolver';
 import { getBodyPatches } from '../../utils/patchResolver';
+import { resolveSleeveType } from '../../utils/fittingEngine';
 import { resolveOutfit, resolveCombo } from '../../utils/rulesEngine';
 
 
@@ -410,6 +411,103 @@ const AvatarCanvas = () => {
           });
         }
       });
+
+      if (activeOutfit.jacket?.id === 'grey-sweater' || activeOutfit.sweater?.id === 'grey-sweater') {
+        if (activeOutfit.scarf) {
+          // Scarf drapes OVER the crewneck grey-sweater (240-245) rather than behind it (230)
+          garmentPatches = garmentPatches.map(p =>
+            p.category === 'scarf' ? { ...p, z: 248, zIndex: undefined } : p
+          );
+        }
+        if (activeOutfit.shirt) {
+          // Show the equipped shirt's own collar (at z=239 inside the sweater crewneck),
+          // its fitted wrist cuffs (for full-sleeve shirts, without back_cuff flare),
+          // and its curved bottom hem below the sweater.
+          ['shirt_shoulder', 'shirt_back_sleeve', 'shirt_buttons', 'shirt_cuff', 'shirt_back_cuff'].forEach(p => occludedParts.add(p));
+          occludedParts.add('jacket_shirt_neck');
+          occludedParts.add('sweater_shirt_neck');
+          occludedParts.delete('shirt_collar');
+          occludedParts.delete('shirt_back');
+
+          const shirtId = (activeOutfit.shirt as any).id;
+          const isHalfSleeve = resolveSleeveType(shirtId) === 'half';
+          if (isHalfSleeve) {
+            occludedParts.add('shirt_sleeve');
+          } else {
+            // Override default jacket occludes from patchResolver so fitted wrist cuffs stay visible
+            occludedParts.delete('shirt_sleeve');
+          }
+
+          // For L/XL/XXL buttoned_tucked full-sleeve shirts, patchResolver emits shirt_tummy instead of shirt_torso.
+          const hasShirtTorso = garmentPatches.some(p => p.category === 'shirt' && p.part === 'torso');
+          if (hasShirtTorso) {
+            occludedParts.add('shirt_tummy');
+          } else {
+            occludedParts.delete('shirt_tummy');
+          }
+
+          const isXL = size === 'XL' || size === 'XXL';
+          const cuffMaskTop = isXL ? 46 : 49;
+          const cuffYOffset = 3;
+          const cuffScaleXMap: Record<string, number> = { XS: 1.0, S: 1.0, M: 0.995, L: 0.99, XL: 1.0, XXL: 1.01 };
+          const collarScaleXMap: Record<string, number> = { XS: 1.0, S: 1.0, M: 1.0, L: 1.0, XL: 1.02, XXL: 1.03 };
+          const hemScaleXMap: Record<string, number> = { XS: 1.01, S: 1.01, M: 1.01, L: 1.05, XL: 1.06, XXL: 1.09 };
+          const hemSource = SHIRT_LOOSE_HEM_ASSETS[shirtId];
+
+          garmentPatches = garmentPatches.map(p => {
+            if ((p.category === 'jacket' || p.category === 'sweater') && p.part === 'back') {
+              // Keep sweater's back patch behind shirt_back (bp12/bp3) so the white inner collar band shows behind the neck
+              return { ...p, z: -1, zIndex: undefined };
+            }
+            if (p.category !== 'shirt') return p;
+            if (p.part === 'back') {
+              return {
+                ...p,
+                z: 0,
+                zIndex: undefined,
+                yOffset: (p.yOffset || 0) + 1,
+                scaleX: collarScaleXMap[size] ?? (p.scaleX || 1.0),
+              };
+            }
+            if (p.part === 'collar') {
+              return {
+                ...p,
+                z: 239,
+                zIndex: undefined,
+                maskBottom: 72,
+                yOffset: (p.yOffset || 0) + 1,
+                scaleX: collarScaleXMap[size] ?? (p.scaleX || 1.0),
+              };
+            }
+            if (!isHalfSleeve && p.part === 'sleeve') {
+              return {
+                ...p,
+                maskTop: cuffMaskTop,
+                yOffset: (p.yOffset || 0) + cuffYOffset,
+                scaleX: cuffScaleXMap[size] ?? 1.0,
+              };
+            }
+            if ((p.part === 'torso' || (!hasShirtTorso && p.part === 'tummy')) && hemSource) {
+              return {
+                ...p,
+                source: hemSource,
+                z: 205,
+                zIndex: undefined,
+                maskTop: 45,
+                maskBottom: undefined,
+                xOffset: 0,
+                yOffset: 0,
+                scale: 1,
+                scaleX: hemScaleXMap[size] ?? 1.01,
+              };
+            }
+            return p;
+          });
+        } else {
+          occludedParts.add('jacket_shirt_neck');
+          occludedParts.add('sweater_shirt_neck');
+        }
+      }
     }
 
     const sorted = [

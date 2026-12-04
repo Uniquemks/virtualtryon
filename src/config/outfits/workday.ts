@@ -12,6 +12,8 @@ export const workday: OutfitCombo = {
     trouser: 'black-trouser',
     bag: 'bag',
     shoes: 'black-shoes',
-    watch: 'watch'
+    watch: 'watch',
+    glasses: 'goggles1'
+
   }
 };

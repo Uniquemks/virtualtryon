@@ -7,9 +7,13 @@ export const timelessStyle: OutfitCombo = {
   supportedSizes: ['S', 'M', 'L', 'XL', 'XXL'],
   items: {
     tshirt: 'white-tshirt',
+    tshirtVariant: 'buttoned_tucked',
+    shirt: 'white-shirt',
+    variant: 'unbuttoned_untucked',
     trouser: 'white-cargo',
     shoes: 'red-shoes',
     watch: 'watch',
-    glasses: 'goggles2'
+    cap: 'cap',
+    glasses: 'goggles3'
   }
 };
