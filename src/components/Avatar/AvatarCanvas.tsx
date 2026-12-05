@@ -96,20 +96,22 @@ const SimplePatch: React.FC<{
   const imgHeight = hasMask ? `${100 / visibleRatio}%` : '100%';
   const imgTopPercent = hasMaskTop ? `-${maskTopVal / visibleRatio}%` : '0%';
 
+  const viewTransform = [
+    { translateX: finalX },
+    { translateY: finalY },
+    { scale: finalScale },
+    ...(patch.scaleX ? [{ scaleX: patch.scaleX }] : []),
+  ];
+
   return (
-    <View style={customStyle ? customStyle : {
+    <View style={customStyle ? { ...customStyle, transform: viewTransform } : {
       position: 'absolute',
       top: 0,
       left: 0,
       width: '100%',
       height: '100%',
       zIndex: zIndex,
-      transform: [
-        { translateX: finalX },
-        { translateY: finalY },
-        { scale: finalScale },
-        ...(patch.scaleX ? [{ scaleX: patch.scaleX }] : []),
-      ]
+      transform: viewTransform
     }} pointerEvents="none">
       <View style={{ width: '100%', height: maskHeight as any, top: maskTopPercent as any, overflow: 'hidden' }}>
         <Image 
@@ -202,17 +204,9 @@ const AvatarCanvas = () => {
           origW = asset.width;
           origH = asset.height;
         } else {
-          // Fallback based on category/part
-          if (patch.category === 'glasses' || patch.part === 'glasses') {
-            origW = 200;
-            origH = 100;
-          } else if (patch.category === 'caps' || patch.part === 'cap') {
-            origW = 400;
-            origH = 300;
-          } else {
-            origW = 1100;
-            origH = 3000;
-          }
+          // Local src/assets patches are 1042x2955; match backend/main.py placement (offset_x=29, offset_y=0)
+          origW = 1042;
+          origH = 2955;
         }
       }
 
@@ -400,8 +394,15 @@ const AvatarCanvas = () => {
       ['tshirt', 'shirt', 'trouser', 'shorts', 'sweater', 'coat', 'jacket', 'tie', 'scarf', 'shoes', 'cap', 'bag', 'watch', 'glasses'].forEach(category => {
         const garment = activeOutfit[category];
         if (garment) {
-          const patches = getGarmentPatches(category, (garment as any).id, (garment as any).variant || 'normal', size, bodyType, hasJacket);
-          garmentPatches = [...garmentPatches, ...patches.map(p => ({ ...p, category }))];
+          // Custom uploaded-photo avatars always use A/FACE.webp (M head geometry) for all body sizes
+          const effectiveSize = (avatarMetadata && (category === 'cap' || category === 'glasses')) ? 'M' : size;
+          const patches = getGarmentPatches(category, (garment as any).id, (garment as any).variant || 'normal', effectiveSize, bodyType, hasJacket);
+          const adjustedPatches = patches.map(p => {
+            if (avatarMetadata && category === 'cap') return { ...p, category, yOffset: -3 };
+            if (avatarMetadata && category === 'glasses') return { ...p, category, yOffset: -2 };
+            return { ...p, category };
+          });
+          garmentPatches = [...garmentPatches, ...adjustedPatches];
           
           // Add patch-level occlusions
           patches.forEach(p => {
@@ -572,7 +573,7 @@ const AvatarCanvas = () => {
     });
 
     return { sortedPatches: sorted, outfitNotAvailable: false };
-  }, [selectedCombo, selectedProducts, size, bodyType, avatarUri, dynamicInner, dynamicTop, dynamicBottom, dynamicShoes, dynamicGoggles, dynamicCap]);
+  }, [selectedCombo, selectedProducts, size, bodyType, avatarUri, avatarMetadata, dynamicInner, dynamicTop, dynamicBottom, dynamicShoes, dynamicGoggles, dynamicCap]);
 
   const isFirstRender = useRef(true);
 

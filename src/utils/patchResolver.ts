@@ -209,12 +209,12 @@ export const CLOTHING_ASSET_MAP: Record<string, any> = {
           torso: { source: require('../assets/clothes/trousers/normal jeans avif update/mid/torso/bt3.avif'), transform: { x: 0, y: 0, scale: 1, scaleX: 1.035 } }
         },
         'XL': {
-          legs: { source: require('../assets/clothes/trousers/normal jeans avif update/mid/legs/bl4.avif'), transform: { x: 0, y: 0, scale: 1, scaleX: 1.04 } },
-          torso: { source: require('../assets/clothes/trousers/normal jeans avif update/mid/torso/bt4.avif'), transform: { x: 0, y: -4, scale: 1, scaleX: 1.06 } }
+          legs: { source: require('../assets/clothes/trousers/normal jeans avif update/mid/legs/bl4.avif'), transform: { x: 0, y: -2, scale: 1, scaleX: 1.02 } },
+          torso: { source: require('../assets/clothes/trousers/normal jeans avif update/mid/torso/bt4.avif'), transform: { x: 0, y: -2, scale: 1, scaleX: 1.06 } }
         },
         'XXL': {
-          legs: { source: require('../assets/clothes/trousers/normal jeans avif update/mid/legs/bl4.avif'), transform: { x: 0, y: -12, scale: 1, scaleX: 1.07 } },
-          torso: { source: require('../assets/clothes/trousers/normal jeans avif update/mid/torso/bt5.avif'), transform: { x: 0, y: -10, scale: 1, scaleX: 1.095 } }
+          legs: { source: require('../assets/clothes/trousers/normal jeans avif update/mid/legs/bl4.avif'), transform: { x: 0, y: -14, scale: 1, scaleX: 1.03 } },
+          torso: { source: require('../assets/clothes/trousers/normal jeans avif update/mid/torso/bt5.avif'), transform: { x: 0, y: -2, scale: 1, scaleX: 1.095 } }
         }
       }
     },
@@ -5856,8 +5856,8 @@ export const CLOTHING_ASSET_MAP: Record<string, any> = {
         'S': { main: { source: require('../assets/accessories/Shoes/brown shoes.png'), transform: { x: 0, y: 0, scale: 1 } } },
         'M': { main: { source: require('../assets/accessories/Shoes/brown shoes.png'), transform: { x: 0, y: 0, scale: 1 } } },
         'L': { main: { source: require('../assets/accessories/Shoes/brown shoes.png'), transform: { x: 0, y: 0, scale: 1 } } },
-        'XL': { main: { source: require('../assets/accessories/Shoes/brown shoes.png'), transform: { x: 0, y: -6, scale: 1.035, scaleX: 1.03 } } },
-        'XXL': { main: { source: require('../assets/accessories/Shoes/brown shoes.png'), transform: { x: 0, y: -6, scale: 1.045, scaleX: 1.065 } } },
+        'XL': { main: { source: require('../assets/accessories/Shoes/brown shoes.png'), transform: { x: 0, y: -6, scale: 1.035, scaleX: 0.99 } } },
+        'XXL': { main: { source: require('../assets/accessories/Shoes/brown shoes.png'), transform: { x: 0, y: -6, scale: 1.045, scaleX: 0.98 } } },
       }
     },
     'red-shoes': {
