@@ -9,7 +9,7 @@ export const dayOutfit: OutfitCombo = {
     shirt: 'white-linen-shirt',
     jacket: 'grey-sweater',
     trouser: 'jeans',
-    shoes: 'red-shoes',
+    shoes: 'brown-shoes',
     scarf: 'scarf',
     glasses: 'goggles2'
   }

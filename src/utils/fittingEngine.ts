@@ -64,8 +64,9 @@ export function resolveCollarBackTransform(size: string): TransformSpec {
   switch (size?.toUpperCase()) {
     case 'XS':
     case 'S':
-      return { x: 0, y: 0, scale: 1, scaleX: 0.985 };
+      return { x: 0, y: 0, scale: 1, scaleX: 1 };
     case 'M':
+      return { x: 0, y: 0, scale: 1.01, scaleX: 1 };
     case 'L':
     case 'XL':
       return { x: 0, y: 1, scale: 1, scaleX: 0.985 };

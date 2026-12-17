@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useRef, useState } from 'react';
 
 type Size = 'XS' | 'S' | 'M' | 'L' | 'XL' | 'XXL';
 
@@ -36,6 +36,10 @@ interface AvatarState {
   isDraping: boolean;
   setIsDraping: (loading: boolean | ((prev: boolean) => boolean)) => void;
 
+  // Editable Patch Override Version
+  patchVersion: number;
+  bumpPatchVersion: () => void;
+
   // Actions
   setCustomAvatar: (uri: string | null, metadata: any | null) => void;
   setSelfieUri: (uri: string | null) => void;
@@ -69,6 +73,9 @@ export const AvatarProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   const [showDebug, setShowDebug] = useState<boolean>(false);
   const [bodyType, setBodyType] = useState<'Slim' | 'Medium' | 'Athletic' | 'Heavy'>('Medium');
   const [isDraping, setIsDraping] = useState<boolean>(false);
+  const [patchVersion, setPatchVersion] = useState<number>(0);
+  const bumpPatchVersion = () => setPatchVersion(v => v + 1);
+  const hasExplicitTshirt = useRef<boolean>(false);
 
   // Custom states
   const [avatarUri, setAvatarUri] = useState<string | null>(null);
@@ -89,6 +96,7 @@ export const AvatarProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   const [dynamicCategoryItems, setDynamicCategoryItems] = useState<Record<string, any[]>>({});
 
   const selectCombo = (comboId: string | null) => {
+    hasExplicitTshirt.current = false;
     setSelectedCombo(comboId);
     if (comboId) {
       // When a combo is selected, clear individual products to rely entirely on the combo's definition
@@ -100,6 +108,9 @@ export const AvatarProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   };
 
   const setProduct = (category: string, id: string | null) => {
+    if (category === 'tshirt') {
+      hasExplicitTshirt.current = id !== null;
+    }
     const currentCombo = selectedCombo;
     setSelectedCombo(null); // break combo when custom product is selected
     setSelectedProducts(prev => {
@@ -123,8 +134,9 @@ export const AvatarProvider: React.FC<{ children: React.ReactNode }> = ({ childr
           next.trouser = DEFAULT_PRODUCTS.trouser;
         }
       } else {
-        // When user selects a shirt and the only tshirt was the initial default, replace it
-        if (category === 'shirt' && next.tshirt === DEFAULT_PRODUCTS.tshirt) {
+        // Only auto-remove the initial default tshirt if the user has not explicitly draped a tshirt
+        // and was not already wearing a shirt+tshirt combination.
+        if (category === 'shirt' && !hasExplicitTshirt.current && !prev.shirt && next.tshirt === DEFAULT_PRODUCTS.tshirt) {
           delete next.tshirt;
         }
         next[category] = id;
@@ -203,6 +215,7 @@ export const AvatarProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       selectedProducts, setProduct,
       showDebug, setShowDebug, bodyType, setBodyType,
       isDraping, setIsDraping,
+      patchVersion, bumpPatchVersion,
       avatarUri, avatarMetadata, selfieUri, bodyUri, userName, userGender, userHeight,
       dynamicInner, dynamicTop, dynamicBottom, dynamicShoes, dynamicGoggles, dynamicCap, dynamicCategoryItems,
       setCustomAvatar, setSelfieUri, setBodyUri, setProfileInfo, resetAvatar,

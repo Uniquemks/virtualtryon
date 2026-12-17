@@ -1,10 +1,17 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
-import { View, Image, StyleSheet, Text, TouchableOpacity, ActivityIndicator } from 'react-native';
+import { View, Image, StyleSheet, Text, TextInput, TouchableOpacity, ActivityIndicator } from 'react-native';
 import { useAvatar } from '../../store/avatarStore';
 import { getGarmentPatches, PatchLayer, BODY_PART_MAPPING, SHIRT_LOOSE_HEM_ASSETS } from '../../utils/patchResolver';
 import { getBodyPatches } from '../../utils/patchResolver';
 import { resolveSleeveType } from '../../utils/fittingEngine';
 import { resolveOutfit, resolveCombo } from '../../utils/rulesEngine';
+import {
+  setPatchOverride,
+  replacePatchAsset,
+  removePatchFromConfig,
+  addNewPatchToConfig,
+  restoreGarmentDefaults,
+} from '../../utils/patchManager';
 
 
 const SHOW_BOUNDING_BOX = true;
@@ -90,35 +97,60 @@ const SimplePatch: React.FC<{
   const maskTopVal = hasMaskTop ? (patch.maskTop ?? 0) : 0;
   const hasMask = hasMaskBottom || hasMaskTop;
 
+  const hasMaskLeft = typeof patch.maskLeft === 'number';
+  const hasMaskRight = typeof patch.maskRight === 'number';
+  const maskLeftVal = hasMaskLeft ? (patch.maskLeft ?? 0) : 0;
+  const maskRightVal = hasMaskRight ? (patch.maskRight ?? 0) : 0;
+  const hasHorizMask = hasMaskLeft || hasMaskRight;
+
   const visibleRatio = hasMask ? Math.max(0.01, (100 - maskBottomVal - maskTopVal) / 100) : 1;
   const maskHeight = hasMask ? `${100 - maskBottomVal - maskTopVal}%` : '100%';
   const maskTopPercent = hasMaskTop ? `${maskTopVal}%` : '0%';
   const imgHeight = hasMask ? `${100 / visibleRatio}%` : '100%';
   const imgTopPercent = hasMaskTop ? `-${maskTopVal / visibleRatio}%` : '0%';
 
-  const viewTransform = [
+  const visibleHorizRatio = hasHorizMask ? Math.max(0.01, (100 - maskLeftVal - maskRightVal) / 100) : 1;
+  const maskWidth = hasHorizMask ? `${100 - maskLeftVal - maskRightVal}%` : '100%';
+  const maskLeftPercent = hasMaskLeft ? `${maskLeftVal}%` : '0%';
+  const imgWidth = hasHorizMask ? `${100 / visibleHorizRatio}%` : '100%';
+  const imgLeftPercent = hasHorizMask ? `-${maskLeftVal / visibleHorizRatio}%` : '0%';
+
+  const viewTransform: any[] = [
     { translateX: finalX },
     { translateY: finalY },
     { scale: finalScale },
     ...(patch.scaleX ? [{ scaleX: patch.scaleX }] : []),
+    ...(patch.rotation ? [{ rotate: `${patch.rotation}deg` }] : []),
   ];
+  const anchorOriginMap: Record<string, string> = {
+    center: 'center center',
+    top: 'top center',
+    bottom: 'bottom center',
+    left: 'center left',
+    right: 'center right',
+  };
+  const transformOriginStyle = patch.anchor && anchorOriginMap[patch.anchor]
+    ? { transformOrigin: anchorOriginMap[patch.anchor] }
+    : {};
 
   return (
-    <View style={customStyle ? { ...customStyle, transform: viewTransform } : {
+    <View style={customStyle ? { ...customStyle, transform: viewTransform, ...(transformOriginStyle as any) } : {
       position: 'absolute',
       top: 0,
       left: 0,
       width: '100%',
       height: '100%',
       zIndex: zIndex,
-      transform: viewTransform
+      transform: viewTransform,
+      ...(transformOriginStyle as any),
     }} pointerEvents="none">
-      <View style={{ width: '100%', height: maskHeight as any, top: maskTopPercent as any, overflow: 'hidden' }}>
+      <View style={{ width: maskWidth as any, left: maskLeftPercent as any, height: maskHeight as any, top: maskTopPercent as any, overflow: 'hidden' }}>
         <Image 
           source={patch.source}
           fadeDuration={0}
           style={{
-            width: '100%',
+            width: imgWidth as any,
+            left: imgLeftPercent as any,
             height: imgHeight as any,
             top: imgTopPercent as any,
             ...((isDebugBox && borderColor !== 'transparent') || isAlignmentDebug ? { borderWidth: 1, borderColor } : {})
@@ -171,7 +203,7 @@ const SimplePatch: React.FC<{
 const AvatarCanvas = () => {
   const { 
     selectedCombo, selectedProducts, size, setSize, bodyType, showDebug, avatarUri, avatarMetadata,
-    isDraping, setIsDraping,
+    isDraping, setIsDraping, patchVersion, bumpPatchVersion,
     dynamicInner, dynamicTop, dynamicBottom, dynamicShoes, dynamicGoggles, dynamicCap, dynamicCategoryItems,
     setDynamicInner, setDynamicTop, setDynamicBottom, setDynamicShoes, setDynamicGoggles, setDynamicCap, setDynamicCategoryItems
   } = useAvatar();
@@ -182,6 +214,10 @@ const AvatarCanvas = () => {
   const [tuneX, setTuneX] = useState(0);
   const [tuneY, setTuneY] = useState(0);
   const [tuneScale, setTuneScale] = useState(0);
+  const [tuneRotation, setTuneRotation] = useState(0);
+  const [customImgUrl, setCustomImgUrl] = useState('');
+  const [newRoleName, setNewRoleName] = useState('');
+  const [editorStatus, setEditorStatus] = useState<string | null>(null);
 
 
 
@@ -413,6 +449,15 @@ const AvatarCanvas = () => {
         }
       });
 
+      if (activeOutfit.shirt && activeOutfit.tshirt) {
+        ['tshirt_shoulder', 'tshirt_back', 'tshirt_sleeve'].forEach(p => occludedParts.add(p));
+        garmentPatches = garmentPatches.map(p =>
+          p.category === 'tshirt' && (p.part === 'torso' || p.part === 'tuck_torso')
+            ? { ...p, maskLeft: 40, maskRight: 40 }
+            : p
+        );
+      }
+
       if (activeOutfit.jacket?.id === 'grey-sweater' || activeOutfit.sweater?.id === 'grey-sweater') {
         if (activeOutfit.scarf) {
           // Scarf drapes OVER the crewneck grey-sweater (240-245) rather than behind it (230)
@@ -573,41 +618,54 @@ const AvatarCanvas = () => {
     });
 
     return { sortedPatches: sorted, outfitNotAvailable: false };
-  }, [selectedCombo, selectedProducts, size, bodyType, avatarUri, avatarMetadata, dynamicInner, dynamicTop, dynamicBottom, dynamicShoes, dynamicGoggles, dynamicCap]);
+  }, [selectedCombo, selectedProducts, size, bodyType, avatarUri, avatarMetadata, patchVersion, dynamicInner, dynamicTop, dynamicBottom, dynamicShoes, dynamicGoggles, dynamicCap]);
 
-  const isFirstRender = useRef(true);
+  const [displayedPatches, setDisplayedPatches] = useState<any[]>([]);
+  const [isInitialReady, setIsInitialReady] = useState<boolean>(false);
 
-  // Preload patches and show loader overlay during draping process
+  // Double-buffer patches: keep the currently dressed outfit visible until all new patches
+  // are preloaded & decoded, then swap atomically with zero draping/nude flash.
   useEffect(() => {
-    if (isFirstRender.current) {
-      isFirstRender.current = false;
-      return;
-    }
-
     if (!sortedPatches || sortedPatches.length === 0) {
+      setDisplayedPatches([]);
+      setIsInitialReady(true);
       setIsDraping(false);
       return;
     }
 
-    setIsDraping(true);
     let isCancelled = false;
 
-    const preloadPromises = sortedPatches.map(patch => {
-      return new Promise<void>((resolve) => {
-        if (!patch.source) {
+    const preloadSource = (src: any) =>
+      new Promise<void>((resolve) => {
+        if (!src) {
           resolve();
           return;
         }
         try {
-          const asset = resolveAssetSourceSafe(patch.source);
-          if (asset && asset.uri) {
-            if (typeof Image.prefetch === 'function') {
-              Image.prefetch(asset.uri).then(() => resolve()).catch(() => resolve());
-            } else if (typeof window !== 'undefined' && (window as any).Image) {
+          const uri = typeof src === 'object' && src?.uri ? src.uri : resolveAssetSourceSafe(src)?.uri;
+          if (uri) {
+            if (typeof window !== 'undefined' && (window as any).Image) {
               const img = new (window as any).Image();
-              img.src = asset.uri;
-              img.onload = () => resolve();
-              img.onerror = () => resolve();
+              img.src = uri;
+              const done = () => resolve();
+              if (img.complete) {
+                if (typeof img.decode === 'function') {
+                  img.decode().then(done).catch(done);
+                } else {
+                  done();
+                }
+              } else {
+                img.onload = () => {
+                  if (typeof img.decode === 'function') {
+                    img.decode().then(done).catch(done);
+                  } else {
+                    done();
+                  }
+                };
+                img.onerror = done;
+              }
+            } else if (typeof Image.prefetch === 'function') {
+              Image.prefetch(uri).then(() => resolve()).catch(() => resolve());
             } else {
               resolve();
             }
@@ -618,13 +676,18 @@ const AvatarCanvas = () => {
           resolve();
         }
       });
-    });
 
-    // Enforce a smooth minimal delay (350ms) to prevent UI flicker
-    const minDelayPromise = new Promise(resolve => setTimeout(resolve, 350));
+    const preloadPromises = sortedPatches.map(p => preloadSource(p.source));
+    if (avatarUri) {
+      preloadPromises.push(preloadSource({ uri: avatarUri }));
+    }
 
-    Promise.all([...preloadPromises, minDelayPromise]).then(() => {
+    const safetyTimeout = new Promise<void>(resolve => setTimeout(resolve, 1500));
+
+    Promise.race([Promise.all(preloadPromises), safetyTimeout]).then(() => {
       if (!isCancelled) {
+        setDisplayedPatches(sortedPatches);
+        setIsInitialReady(true);
         setIsDraping(false);
       }
     });
@@ -632,7 +695,7 @@ const AvatarCanvas = () => {
     return () => {
       isCancelled = true;
     };
-  }, [sortedPatches]);
+  }, [sortedPatches, avatarUri]);
 
   if (outfitNotAvailable) {
     return (
@@ -642,14 +705,14 @@ const AvatarCanvas = () => {
     );
   }
 
-  allPatches = sortedPatches;
+  allPatches = displayedPatches.length > 0 ? displayedPatches : sortedPatches;
 
   const dynamicAspectRatio = 1100 / 3000;
 
   return (
     <View style={styles.container}>
       <View 
-        style={[styles.virtualCanvas, { aspectRatio: dynamicAspectRatio }]}
+        style={[styles.virtualCanvas, { aspectRatio: dynamicAspectRatio, opacity: isInitialReady ? 1 : 0 }]}
         onLayout={(e) => setContainerWidth(e.nativeEvent.layout.width)}
       >
         {/* Render base custom avatar face-swapped background under clothing patches */}
@@ -666,7 +729,7 @@ const AvatarCanvas = () => {
         {allPatches.map((patch, index) => {
           return (
             <SimplePatch 
-              key={`patch-${index}`} 
+              key={patch.id || `patch-${index}`} 
               patch={patch} 
               showDebug={showDebug} 
               currentSize={size} 
@@ -675,16 +738,6 @@ const AvatarCanvas = () => {
             />
           );
         })}
-
-        {/* Draping Loader Overlay */}
-        {isDraping && (
-          <View style={styles.loaderOverlay} pointerEvents="none">
-            <View style={styles.loaderCard}>
-              <ActivityIndicator size="large" color="#e60000" />
-              <Text style={styles.loaderText}>Draping outfit...</Text>
-            </View>
-          </View>
-        )}
 
         {/* SHOW_ANCHORS Reference Lines */}
         {showDebug && SHOW_ANCHORS && (
@@ -731,56 +784,164 @@ const AvatarCanvas = () => {
           </View>
         )}
 
-        {/* Live Calibration Panel */}
-        {showDebug && (
-          <View style={{
-            position: 'absolute',
-            top: 20,
-            right: 20,
-            backgroundColor: 'rgba(255,255,255,0.95)',
-            padding: 10,
-            borderRadius: 8,
-            zIndex: 400,
-            shadowColor: '#000',
-            shadowOffset: { width: 0, height: 2 },
-            shadowOpacity: 0.2,
-            shadowRadius: 4,
-            elevation: 4,
-            maxWidth: 250,
-          }}>
-            <Text style={{ fontWeight: 'bold', marginBottom: 5 }}>Live Tuner (Shirt)</Text>
-            
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginBottom: 10 }}>
-              {['torso', 'tummy', 'sleeve', 'collar', 'collar_button', 'back'].map(part => (
-                <TouchableOpacity key={part} onPress={() => { setTunePart(part); setTuneX(0); setTuneY(0); setTuneScale(0); }} style={{ padding: 4, backgroundColor: tunePart === part ? '#000' : '#ddd', margin: 2, borderRadius: 4 }}>
-                  <Text style={{ color: tunePart === part ? '#fff' : '#000', fontSize: 10 }}>{part}</Text>
-                </TouchableOpacity>
-              ))}
-            </View>
+        {/* Live Patch Editor Panel */}
+        {showDebug && (() => {
+          const activeGarmentId = selectedProducts[tuneCategory] || '';
+          const activeVariant = tuneCategory === 'shirt'
+            ? (selectedProducts.tshirt ? 'unbuttoned_untucked' : 'buttoned_tucked')
+            : tuneCategory === 'tshirt' ? 'untucked' : 'normal';
+          const categoryParts = Array.from(new Set(
+            sortedPatches.filter((p: any) => p.category === tuneCategory).map((p: any) => p.part)
+          ));
+          const currentPatch = sortedPatches.find((p: any) => p.category === tuneCategory && p.part === tunePart);
 
-            {['X', 'Y', 'Scale'].map(axis => {
-              const val = axis === 'X' ? tuneX : axis === 'Y' ? tuneY : tuneScale;
-              const setVal = axis === 'X' ? setTuneX : axis === 'Y' ? setTuneY : setTuneScale;
-              const step = axis === 'Scale' ? 0.05 : 5;
-              return (
-                <View key={axis} style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 5 }}>
-                  <Text style={{ width: 40, fontWeight: 'bold' }}>{axis}:</Text>
-                  <TouchableOpacity onPress={() => setVal((v: number) => v - step)} style={{ paddingHorizontal: 12, paddingVertical: 4, backgroundColor: '#e5e7eb', borderRadius: 4 }}>
-                    <Text style={{ fontWeight: 'bold' }}>-</Text>
+          return (
+            <View style={{
+              position: 'absolute',
+              top: 16,
+              right: 16,
+              backgroundColor: 'rgba(255,255,255,0.96)',
+              padding: 10,
+              borderRadius: 8,
+              zIndex: 400,
+              shadowColor: '#000',
+              shadowOffset: { width: 0, height: 2 },
+              shadowOpacity: 0.2,
+              shadowRadius: 4,
+              elevation: 4,
+              maxWidth: 270,
+            }}>
+              <Text style={{ fontWeight: 'bold', marginBottom: 4, fontSize: 12 }}>
+                Patch Editor ({tuneCategory}: {activeGarmentId || 'combo'} / {size})
+              </Text>
+
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginBottom: 6 }}>
+                {['shirt', 'tshirt', 'trouser', 'jacket', 'shoes', 'cap', 'glasses', 'scarf', 'tie'].map(cat => (
+                  <TouchableOpacity key={cat} onPress={() => { setTuneCategory(cat); setEditorStatus(null); }} style={{ paddingHorizontal: 5, paddingVertical: 2, backgroundColor: tuneCategory === cat ? '#111' : '#e5e7eb', margin: 1, borderRadius: 4 }}>
+                    <Text style={{ color: tuneCategory === cat ? '#fff' : '#111', fontSize: 9 }}>{cat}</Text>
                   </TouchableOpacity>
-                  <Text style={{ marginHorizontal: 10, width: 40, textAlign: 'center' }}>{axis === 'Scale' ? val.toFixed(2) : val}</Text>
-                  <TouchableOpacity onPress={() => setVal((v: number) => v + step)} style={{ paddingHorizontal: 12, paddingVertical: 4, backgroundColor: '#e5e7eb', borderRadius: 4 }}>
-                    <Text style={{ fontWeight: 'bold' }}>+</Text>
+                ))}
+              </View>
+
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginBottom: 6 }}>
+                {(categoryParts.length > 0 ? categoryParts : ['torso', 'tummy', 'sleeve', 'collar', 'back', 'main']).map((part: any) => (
+                  <TouchableOpacity key={part} onPress={() => { setTunePart(part); setTuneX(0); setTuneY(0); setTuneScale(0); setTuneRotation(0); }} style={{ padding: 4, backgroundColor: tunePart === part ? '#000' : '#ddd', margin: 2, borderRadius: 4 }}>
+                    <Text style={{ color: tunePart === part ? '#fff' : '#000', fontSize: 10 }}>{part}</Text>
                   </TouchableOpacity>
-                </View>
-              );
-            })}
-            
-            <TouchableOpacity onPress={() => { setTuneX(0); setTuneY(0); setTuneScale(0); }} style={{ marginTop: 5, backgroundColor: '#ffcccc', padding: 5, borderRadius: 4, alignItems: 'center' }}>
-               <Text>Reset Tuning</Text>
-            </TouchableOpacity>
-          </View>
-        )}
+                ))}
+              </View>
+
+              {['X', 'Y', 'Scale', 'Rot'].map(axis => {
+                const val = axis === 'X' ? tuneX : axis === 'Y' ? tuneY : axis === 'Scale' ? tuneScale : tuneRotation;
+                const setVal = axis === 'X' ? setTuneX : axis === 'Y' ? setTuneY : axis === 'Scale' ? setTuneScale : setTuneRotation;
+                const step = axis === 'Scale' ? 0.02 : axis === 'Rot' ? 5 : 2;
+                return (
+                  <View key={axis} style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 4 }}>
+                    <Text style={{ width: 40, fontWeight: 'bold', fontSize: 11 }}>{axis}:</Text>
+                    <TouchableOpacity onPress={() => setVal((v: number) => v - step)} style={{ paddingHorizontal: 10, paddingVertical: 2, backgroundColor: '#e5e7eb', borderRadius: 4 }}>
+                      <Text style={{ fontWeight: 'bold' }}>-</Text>
+                    </TouchableOpacity>
+                    <Text style={{ marginHorizontal: 8, width: 42, textAlign: 'center', fontSize: 11 }}>{axis === 'Scale' ? val.toFixed(2) : val}</Text>
+                    <TouchableOpacity onPress={() => setVal((v: number) => v + step)} style={{ paddingHorizontal: 10, paddingVertical: 2, backgroundColor: '#e5e7eb', borderRadius: 4 }}>
+                      <Text style={{ fontWeight: 'bold' }}>+</Text>
+                    </TouchableOpacity>
+                  </View>
+                );
+              })}
+
+              <TextInput
+                value={customImgUrl}
+                onChangeText={setCustomImgUrl}
+                placeholder="Image URL / URI to replace or add"
+                style={{ borderWidth: 1, borderColor: '#cbd5e1', borderRadius: 4, padding: 4, fontSize: 10, marginTop: 4 }}
+              />
+              <TextInput
+                value={newRoleName}
+                onChangeText={setNewRoleName}
+                placeholder="New role name (optional, e.g. pocket)"
+                style={{ borderWidth: 1, borderColor: '#cbd5e1', borderRadius: 4, padding: 4, fontSize: 10, marginTop: 4 }}
+              />
+
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 4, marginTop: 6 }}>
+                <TouchableOpacity
+                  onPress={() => {
+                    const gId = activeGarmentId || currentPatch?.id?.split('_')?.[1];
+                    if (!gId) return;
+                    const res = setPatchOverride(tuneCategory, gId, activeVariant, size, tunePart, {
+                      x: (currentPatch?.xOffset || 0) + tuneX,
+                      y: (currentPatch?.yOffset || 0) + tuneY,
+                      scale: (currentPatch?.scale || 1) + tuneScale,
+                      rotation: (currentPatch?.rotation || 0) + tuneRotation,
+                    });
+                    if (res.isValid) {
+                      setTuneX(0); setTuneY(0); setTuneScale(0); setTuneRotation(0);
+                      bumpPatchVersion();
+                      setEditorStatus(`Saved ${tunePart}`);
+                    } else {
+                      setEditorStatus(res.errors[0]);
+                    }
+                  }}
+                  style={{ backgroundColor: '#16a34a', paddingHorizontal: 8, paddingVertical: 4, borderRadius: 4 }}
+                >
+                  <Text style={{ color: '#fff', fontSize: 10, fontWeight: 'bold' }}>Save</Text>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                  onPress={() => {
+                    const gId = activeGarmentId || currentPatch?.id?.split('_')?.[1];
+                    if (!gId || !customImgUrl.trim()) return;
+                    const role = newRoleName.trim();
+                    const res = role
+                      ? addNewPatchToConfig(tuneCategory, gId, activeVariant, size, role, { source: customImgUrl.trim(), zIndex: 230 })
+                      : replacePatchAsset(tuneCategory, gId, activeVariant, size, tunePart, customImgUrl.trim());
+                    if (res.isValid) {
+                      if (role) setTunePart(role);
+                      setCustomImgUrl(''); setNewRoleName('');
+                      bumpPatchVersion();
+                      setEditorStatus(role ? `Added ${role}` : `Replaced ${tunePart}`);
+                    } else {
+                      setEditorStatus(res.errors[0]);
+                    }
+                  }}
+                  style={{ backgroundColor: '#2563eb', paddingHorizontal: 8, paddingVertical: 4, borderRadius: 4 }}
+                >
+                  <Text style={{ color: '#fff', fontSize: 10, fontWeight: 'bold' }}>{newRoleName.trim() ? 'Add Patch' : 'Replace Img'}</Text>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                  onPress={() => {
+                    const gId = activeGarmentId || currentPatch?.id?.split('_')?.[1];
+                    if (!gId) return;
+                    const res = removePatchFromConfig(tuneCategory, gId, activeVariant, size, tunePart);
+                    bumpPatchVersion();
+                    setEditorStatus(res.warnings[0] || `Removed ${tunePart}`);
+                  }}
+                  style={{ backgroundColor: '#dc2626', paddingHorizontal: 8, paddingVertical: 4, borderRadius: 4 }}
+                >
+                  <Text style={{ color: '#fff', fontSize: 10, fontWeight: 'bold' }}>Remove</Text>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                  onPress={() => {
+                    const gId = activeGarmentId || currentPatch?.id?.split('_')?.[1];
+                    if (!gId) return;
+                    restoreGarmentDefaults(tuneCategory, gId);
+                    setTuneX(0); setTuneY(0); setTuneScale(0); setTuneRotation(0);
+                    bumpPatchVersion();
+                    setEditorStatus('Restored defaults');
+                  }}
+                  style={{ backgroundColor: '#f59e0b', paddingHorizontal: 8, paddingVertical: 4, borderRadius: 4 }}
+                >
+                  <Text style={{ color: '#fff', fontSize: 10, fontWeight: 'bold' }}>Restore</Text>
+                </TouchableOpacity>
+              </View>
+
+              {editorStatus && (
+                <Text style={{ marginTop: 4, fontSize: 10, color: '#334155' }}>{editorStatus}</Text>
+              )}
+            </View>
+          );
+        })()}
 
         {/* Head Anchor Debug Dot */}
         {showDebug && (
