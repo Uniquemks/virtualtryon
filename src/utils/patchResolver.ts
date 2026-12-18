@@ -706,22 +706,23 @@ export const CLOTHING_ASSET_MAP: Record<string, any> = {
         },
         XXL: {
           shoulder: {
-            source: require("../assets/clothes/shirts/Normal body Notch Collar shirt pink avif/sh3.avif"),
-            transform: { x: 0, y: 0, scale: 0.5, scaleX: 1.03 },
+            source: require("../assets/clothes/shirts/Normal body Notch Collar shirt pink avif/sh1.avif"),
+            transform: { x: 0, y: 0, scale: 1, scaleX: 1 },
           },
           torso: {
             source: require("../assets/clothes/shirts/Normal body Notch Collar shirt pink avif/mid tuck torso/t5.avif"),
-            transform: { x: 0, y: 0, scale: 1, scaleX: 1.05 },
+            transform: { x: 0, y: 0, scale: 1, scaleX: 1 },
             maskBottom: 10,
+          },
+          tummy: {
+            source: require("../assets/clothes/shirts/Normal body Notch Collar shirt pink avif/tuck tummy/tmy5.avif"),
+            transform: { x: 0, y: 0, scale: 1, scaleX: 1 },
           },
           sleeve: {
             source: require("../assets/clothes/shirts/Normal body Notch Collar shirt pink avif/normal half slv/h1.avif"),
             transform: { x: 0, y: 0, scale: 1, scaleX: 1.05 },
           },
-          tummy: {
-            source: require("../assets/clothes/shirts/Normal body Notch Collar shirt pink avif/tuck tummy/tmy5.avif"),
-            transform: { x: 0, y: 0, scale: 1, scaleX: 1.05 },
-          },
+
           back: {
             source: require("../assets/clothes/shirts/Normal body Notch Collar shirt pink avif/back patch/bp12.avif"),
             transform: { x: 0, y: 0, scale: 1 },
@@ -842,7 +843,7 @@ export const CLOTHING_ASSET_MAP: Record<string, any> = {
         },
         XXL: {
           shoulder: {
-            source: require("../assets/clothes/shirts/Normal body Notch Collar shirt pink avif/sh3.avif"),
+            source: require("../assets/clothes/shirts/Normal body Notch Collar shirt pink avif/sh1.avif"),
             transform: { x: 0, y: 0, scale: 1, scaleX: 1.03 },
           },
           torso: {
@@ -941,7 +942,7 @@ export const CLOTHING_ASSET_MAP: Record<string, any> = {
         },
         XXL: {
           shoulder: {
-            source: require("../assets/clothes/shirts/Normal body Notch Collar shirt pink avif/sh3.avif"),
+            source: require("../assets/clothes/shirts/Normal body Notch Collar shirt pink avif/sh1.avif"),
             transform: { x: 0, y: 0, scale: 0.99, scaleX: 1.03 },
           },
           torso: {
@@ -6852,32 +6853,32 @@ export const SHIRT_SHOULDER_ASSETS: Record<string, Record<string, any>> = {
     S: require('../assets/clothes/shirts/Normal body Notch Collar shirt white avif/sh4.avif'),
     M: require('../assets/clothes/shirts/Normal body Notch Collar shirt white avif/sh2.avif'),
     L: require('../assets/clothes/shirts/Normal body Notch Collar shirt white avif/sh3.avif'),
-    XL: require('../assets/clothes/shirts/Normal body Notch Collar shirt white avif/sh4.avif'),
-    XXL: require('../assets/clothes/shirts/Normal body Notch Collar shirt white avif/sh4.avif'),
+    XL: require('../assets/clothes/shirts/Normal body Notch Collar shirt white avif/sh1.avif'),
+    XXL: require('../assets/clothes/shirts/Normal body Notch Collar shirt white avif/sh1.avif'),
   },
   'notch-collar-powder-pink': {
     XS: require('../assets/clothes/shirts/Normal body Notch Collar shirt pink avif/sh4.avif'),
     S: require('../assets/clothes/shirts/Normal body Notch Collar shirt pink avif/sh4.avif'),
     M: require('../assets/clothes/shirts/Normal body Notch Collar shirt pink avif/sh2.avif'),
     L: require('../assets/clothes/shirts/Normal body Notch Collar shirt pink avif/sh3.avif'),
-    XL: require('../assets/clothes/shirts/Normal body Notch Collar shirt pink avif/sh4.avif'),
-    XXL: require('../assets/clothes/shirts/Normal body Notch Collar shirt pink avif/sh4.avif'),
+    XL: require('../assets/clothes/shirts/Normal body Notch Collar shirt pink avif/sh1.avif'),
+    XXL: require('../assets/clothes/shirts/Normal body Notch Collar shirt pink avif/sh1.avif'),
   },
   'notch-collar-pumpkin': {
     XS: require('../assets/clothes/shirts/Normal body Notch Collar shirt pumkin avif/sh4.avif'),
     S: require('../assets/clothes/shirts/Normal body Notch Collar shirt pumkin avif/sh4.avif'),
     M: require('../assets/clothes/shirts/Normal body Notch Collar shirt pumkin avif/sh2.avif'),
     L: require('../assets/clothes/shirts/Normal body Notch Collar shirt pumkin avif/sh3.avif'),
-    XL: require('../assets/clothes/shirts/Normal body Notch Collar shirt pumkin avif/sh4.avif'),
-    XXL: require('../assets/clothes/shirts/Normal body Notch Collar shirt pumkin avif/sh4.avif'),
+    XL: require('../assets/clothes/shirts/Normal body Notch Collar shirt pumkin avif/sh1.avif'),
+    XXL: require('../assets/clothes/shirts/Normal body Notch Collar shirt pumkin avif/sh1.avif'),
   },
   'notch-collar-butter-yellow': {
     XS: require('../assets/clothes/shirts/Normal body Notch Collar shirt yellow avif/sh4.avif'),
     S: require('../assets/clothes/shirts/Normal body Notch Collar shirt yellow avif/sh4.avif'),
     M: require('../assets/clothes/shirts/Normal body Notch Collar shirt yellow avif/sh2.avif'),
     L: require('../assets/clothes/shirts/Normal body Notch Collar shirt yellow avif/sh3.avif'),
-    XL: require('../assets/clothes/shirts/Normal body Notch Collar shirt yellow avif/sh4.avif'),
-    XXL: require('../assets/clothes/shirts/Normal body Notch Collar shirt yellow avif/sh4.avif'),
+    XL: require('../assets/clothes/shirts/Normal body Notch Collar shirt yellow avif/sh1.avif'),
+    XXL: require('../assets/clothes/shirts/Normal body Notch Collar shirt yellow avif/sh1.avif'),
   },
   'dawn-blue-linen-shirt': {
     XS: require('../assets/clothes/shirts/Mandarin Collar Shirt  normal dawn blue avif/sh3.avif'),
