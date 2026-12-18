@@ -179,19 +179,49 @@ export const CLOTHING_ASSET_MAP: Record<string, any> = {
         },
         'M': {
           legs: { source: require('../assets/clothes/trousers/mid/legs/bl2.png'), transform: { x: 0, y: 0, scale: 1 } },
+          // tummy: { source: require('../assets/clothes/trousers/mid/tummy/tm2.avif'), transform: { x: 0, y: 0, scale: 1 } },
           torso: { source: require('../assets/clothes/trousers/mid/torso/bt2.png'), transform: { x: 0, y: 0, scale: 1 } }
         },
         'L': {
           legs: { source: require('../assets/clothes/trousers/mid/legs/bl3.png'), transform: { x: 0, y: 0, scale: 1, scaleX: 1.02 } },
+          // tummy: { source: require('../assets/clothes/trousers/mid/tummy/tm3.avif'), transform: { x: 0, y: 0, scale: 1, scaleX: 1.035 } },
           torso: { source: require('../assets/clothes/trousers/mid/torso/bt3.png'), transform: { x: 0, y: 0, scale: 1, scaleX: 1.035 } }
         },
         'XL': {
           legs: { source: require('../assets/clothes/trousers/mid/legs/bl4.png'), transform: { x: 0, y: 0, scale: 1, scaleX: 1.04 } },
+          // tummy: { source: require('../assets/clothes/trousers/mid/tummy/tm4.avif'), transform: { x: 0, y: -4, scale: 1, scaleX: 1.06 } },
           torso: { source: require('../assets/clothes/trousers/mid/torso/bt4.png'), transform: { x: 0, y: -4, scale: 1, scaleX: 1.06 } }
         },
         'XXL': {
           legs: { source: require('../assets/clothes/trousers/mid/legs/bl4.png'), transform: { x: 0, y: -12, scale: 1, scaleX: 1.07 } },
+          // tummy: { source: require('../assets/clothes/trousers/mid/tummy/tm5.avif'), transform: { x: 0, y: -10, scale: 1, scaleX: 1.095 } },
           torso: { source: require('../assets/clothes/trousers/mid/torso/bt5.png'), transform: { x: 0, y: -10, scale: 1, scaleX: 1.095 } }
+        }
+      },
+      'low': {
+        'S': {
+          legs: { source: require('../assets/clothes/trousers/low/legs/bl1l.png'), transform: { x: 0, y: 0, scale: 1 } },
+          torso: { source: require('../assets/clothes/trousers/low/torso/bt1l.png'), transform: { x: 0, y: 0, scale: 1 } }
+        },
+        'M': {
+          legs: { source: require('../assets/clothes/trousers/low/legs/bl2l.png'), transform: { x: 0, y: 0, scale: 1 } },
+          // tummy: { source: require('../assets/clothes/trousers/low/tummy/tm2l.png'), transform: { x: 0, y: 0, scale: 1 } },
+          torso: { source: require('../assets/clothes/trousers/low/torso/bt2l.png'), transform: { x: 0, y: 0, scale: 1 } }
+        },
+        'L': {
+          legs: { source: require('../assets/clothes/trousers/low/legs/bl3l.png'), transform: { x: 0, y: 0, scale: 1, scaleX: 1.02 } },
+          // tummy: { source: require('../assets/clothes/trousers/low/tummy/tm3l.png'), transform: { x: 0, y: 0, scale: 1, scaleX: 1.035 } },
+          torso: { source: require('../assets/clothes/trousers/low/torso/bt3l.png'), transform: { x: 0, y: 0, scale: 1, scaleX: 1.035 } }
+        },
+        'XL': {
+          legs: { source: require('../assets/clothes/trousers/low/legs/bl4l.png'), transform: { x: 0, y: 0, scale: 1, scaleX: 1.04 } },
+          // tummy: { source: require('../assets/clothes/trousers/low/tummy/tm4l.png'), transform: { x: 0, y: -4, scale: 1, scaleX: 1.06 } },
+          torso: { source: require('../assets/clothes/trousers/low/torso/bt4l.png'), transform: { x: 0, y: -4, scale: 1, scaleX: 1.06 } }
+        },
+        'XXL': {
+          legs: { source: require('../assets/clothes/trousers/low/legs/bl4l.png'), transform: { x: 0, y: -12, scale: 1, scaleX: 1.07 } },
+          // tummy: { source: require('../assets/clothes/trousers/low/tummy/tm5l.png'), transform: { x: 0, y: -10, scale: 1, scaleX: 1.095 } },
+          torso: { source: require('../assets/clothes/trousers/low/torso/bt5l.png'), transform: { x: 0, y: -10, scale: 1, scaleX: 1.095 } }
         }
       }
     },
@@ -203,19 +233,50 @@ export const CLOTHING_ASSET_MAP: Record<string, any> = {
         },
         'M': {
           legs: { source: require('../assets/clothes/trousers/normal jeans avif update/mid/legs/bl2.avif'), transform: { x: 0, y: 0, scale: 1 } },
+          // tummy: { source: require('../assets/clothes/trousers/normal jeans avif update/mid/tummy/tm2.avif'), transform: { x: 0, y: 0, scale: 1 } },
           torso: { source: require('../assets/clothes/trousers/normal jeans avif update/mid/torso/bt2.avif'), transform: { x: 0, y: 0, scale: 1 } }
         },
         'L': {
           legs: { source: require('../assets/clothes/trousers/normal jeans avif update/mid/legs/bl3.avif'), transform: { x: 0, y: 0, scale: 1, scaleX: 1.02 } },
+          // tummy: { source: require('../assets/clothes/trousers/normal jeans avif update/mid/tummy/tm3.avif'), transform: { x: 0, y: 0, scale: 1, scaleX: 1.035 } },
           torso: { source: require('../assets/clothes/trousers/normal jeans avif update/mid/torso/bt3.avif'), transform: { x: 0, y: 0, scale: 1, scaleX: 1.035 } }
         },
         'XL': {
           legs: { source: require('../assets/clothes/trousers/normal jeans avif update/mid/legs/bl4.avif'), transform: { x: 0, y: -2, scale: 1, scaleX: 1.02 } },
+          // tummy: { source: require('../assets/clothes/trousers/normal jeans avif update/mid/tummy/tm4.avif'), transform: { x: 0, y: -2, scale: 1, scaleX: 1.06 } },
           torso: { source: require('../assets/clothes/trousers/normal jeans avif update/mid/torso/bt4.avif'), transform: { x: 0, y: -2, scale: 1, scaleX: 1.06 } }
         },
         'XXL': {
+          // tummy: { source: require('../assets/clothes/trousers/normal jeans avif update/mid/tummy/tm5.avif') }
+
           legs: { source: require('../assets/clothes/trousers/normal jeans avif update/mid/legs/bl4.avif'), transform: { x: 0, y: -14, scale: 1, scaleX: 1.03 } },
           torso: { source: require('../assets/clothes/trousers/normal jeans avif update/mid/torso/bt5.avif'), transform: { x: 0, y: -2, scale: 1, scaleX: 1.095 } }
+        }
+      },
+      'low': {
+        'S': {
+          legs: { source: require('../assets/clothes/trousers/normal jeans avif update/low/legs/bl1l.avif'), transform: { x: 0, y: 0, scale: 1 } },
+          torso: { source: require('../assets/clothes/trousers/normal jeans avif update/low/torso/bt1l.avif'), transform: { x: 0, y: 0, scale: 1 } }
+        },
+        'M': {
+          legs: { source: require('../assets/clothes/trousers/normal jeans avif update/low/legs/bl2l.avif'), transform: { x: 0, y: 0, scale: 1 } },
+          // tummy: { source: require('../assets/clothes/trousers/normal jeans avif update/low/tummy/tm2l.avif'), transform: { x: 0, y: 0, scale: 1 } },
+          torso: { source: require('../assets/clothes/trousers/normal jeans avif update/low/torso/bt2l.avif'), transform: { x: 0, y: 0, scale: 1 } }
+        },
+        'L': {
+          legs: { source: require('../assets/clothes/trousers/normal jeans avif update/low/legs/bl3l.avif'), transform: { x: 0, y: 0, scale: 1, scaleX: 1.02 } },
+          // tummy: { source: require('../assets/clothes/trousers/normal jeans avif update/low/tummy/tm3l.avif'), transform: { x: 0, y: 0, scale: 1, scaleX: 1.035 } },
+          torso: { source: require('../assets/clothes/trousers/normal jeans avif update/low/torso/bt3l.avif'), transform: { x: 0, y: 0, scale: 1, scaleX: 1.035 } }
+        },
+        'XL': {
+          legs: { source: require('../assets/clothes/trousers/normal jeans avif update/low/legs/bl4l.avif'), transform: { x: 0, y: -2, scale: 1, scaleX: 1.02 } },
+          // tummy: { source: require('../assets/clothes/trousers/normal jeans avif update/low/tummy/tm4l.avif'), transform: { x: 0, y: -2, scale: 1, scaleX: 1.06 } },
+          torso: { source: require('../assets/clothes/trousers/normal jeans avif update/low/torso/bt4l.avif'), transform: { x: 0, y: -2, scale: 1, scaleX: 1.06 } }
+        },
+        'XXL': {
+          legs: { source: require('../assets/clothes/trousers/normal jeans avif update/low/legs/bl4l.avif'), transform: { x: 0, y: -14, scale: 1, scaleX: 1.03 } },
+          // tummy: { source: require('../assets/clothes/trousers/normal jeans avif update/low/tummy/tm5l.avif'), transform: { x: 0, y: -2, scale: 1, scaleX: 1.095 } },
+          torso: { source: require('../assets/clothes/trousers/normal jeans avif update/low/torso/t5l.avif'), transform: { x: 0, y: -2, scale: 1, scaleX: 1.095 } }
         }
       }
     },
@@ -227,19 +288,49 @@ export const CLOTHING_ASSET_MAP: Record<string, any> = {
         },
         'M': {
           legs: { source: require('../assets/clothes/trousers/white cargo short normal avif/mid/legs/bl2.avif'), transform: { x: 0, y: 0, scale: 1 } },
+          // tummy: { source: require('../assets/clothes/trousers/white cargo short normal avif/mid/tummy/tm2.avif'), transform: { x: 0, y: 0, scale: 1 } },
           torso: { source: require('../assets/clothes/trousers/white cargo short normal avif/mid/torso/bt2.avif'), transform: { x: 0, y: 0, scale: 1 } }
         },
         'L': {
           legs: { source: require('../assets/clothes/trousers/white cargo short normal avif/mid/legs/bl3.avif'), transform: { x: 0, y: 0, scale: 1, scaleX: 1.02 } },
+          // tummy: { source: require('../assets/clothes/trousers/white cargo short normal avif/mid/tummy/tm3.avif'), transform: { x: 0, y: 0, scale: 1, scaleX: 1.035 } },
           torso: { source: require('../assets/clothes/trousers/white cargo short normal avif/mid/torso/bt3.avif'), transform: { x: 0, y: 0, scale: 1, scaleX: 1.035 } }
         },
         'XL': {
           legs: { source: require('../assets/clothes/trousers/white cargo short normal avif/mid/legs/bl4.avif'), transform: { x: 0, y: -4, scale: 1, scaleX: 1.06 } },
+          // tummy: { source: require('../assets/clothes/trousers/white cargo short normal avif/mid/tummy/tm4.avif'), transform: { x: 0, y: -4, scale: 1, scaleX: 1.06 } },
           torso: { source: require('../assets/clothes/trousers/white cargo short normal avif/mid/torso/bt4.avif'), transform: { x: 0, y: -4, scale: 1, scaleX: 1.06 } }
         },
         'XXL': {
           legs: { source: require('../assets/clothes/trousers/white cargo short normal avif/mid/legs/bl4.avif'), transform: { x: 0, y: -12, scale: 1, scaleX: 1.07 } },
+          // tummy: { source: require('../assets/clothes/trousers/white cargo short normal avif/mid/tummy/tm5.avif'), transform: { x: 0, y: -10, scale: 1, scaleX: 1.095 } },
           torso: { source: require('../assets/clothes/trousers/white cargo short normal avif/mid/torso/bt5.avif'), transform: { x: 0, y: -10, scale: 1, scaleX: 1.095 } }
+        }
+      },
+      'low': {
+        'S': {
+          legs: { source: require('../assets/clothes/trousers/white cargo short normal avif/low/legs/bl1l.avif'), transform: { x: 0, y: 0, scale: 1 } },
+          torso: { source: require('../assets/clothes/trousers/white cargo short normal avif/low/torso/bt1l.avif'), transform: { x: 0, y: 0, scale: 1 } }
+        },
+        'M': {
+          legs: { source: require('../assets/clothes/trousers/white cargo short normal avif/low/legs/bl2l.avif'), transform: { x: 0, y: 0, scale: 1 } },
+          // tummy: { source: require('../assets/clothes/trousers/white cargo short normal avif/low/tummy/tm2l.avif'), transform: { x: 0, y: 0, scale: 1 } },
+          torso: { source: require('../assets/clothes/trousers/white cargo short normal avif/low/torso/bt2l.avif'), transform: { x: 0, y: 0, scale: 1 } }
+        },
+        'L': {
+          legs: { source: require('../assets/clothes/trousers/white cargo short normal avif/low/legs/bl3l.avif'), transform: { x: 0, y: 0, scale: 1, scaleX: 1.02 } },
+          // tummy: { source: require('../assets/clothes/trousers/white cargo short normal avif/low/tummy/tm3l.avif'), transform: { x: 0, y: 0, scale: 1, scaleX: 1.035 } },
+          torso: { source: require('../assets/clothes/trousers/white cargo short normal avif/low/torso/bt3l.avif'), transform: { x: 0, y: 0, scale: 1, scaleX: 1.035 } }
+        },
+        'XL': {
+          legs: { source: require('../assets/clothes/trousers/white cargo short normal avif/low/legs/bl4l.avif'), transform: { x: 0, y: -4, scale: 1, scaleX: 1.06 } },
+          // tummy: { source: require('../assets/clothes/trousers/white cargo short normal avif/low/tummy/tm4l.avif'), transform: { x: 0, y: -4, scale: 1, scaleX: 1.06 } },
+          torso: { source: require('../assets/clothes/trousers/white cargo short normal avif/low/torso/bt4l.avif'), transform: { x: 0, y: -4, scale: 1, scaleX: 1.06 } }
+        },
+        'XXL': {
+          legs: { source: require('../assets/clothes/trousers/white cargo short normal avif/low/legs/bl4l.avif'), transform: { x: 0, y: -12, scale: 1, scaleX: 1.07 } },
+          // tummy: { source: require('../assets/clothes/trousers/white cargo short normal avif/low/tummy/tm5l.avif'), transform: { x: 0, y: -10, scale: 1, scaleX: 1.095 } },
+          torso: { source: require('../assets/clothes/trousers/white cargo short normal avif/low/torso/bt5l.avif'), transform: { x: 0, y: -10, scale: 1, scaleX: 1.095 } }
         }
       }
     },
@@ -251,19 +342,49 @@ export const CLOTHING_ASSET_MAP: Record<string, any> = {
         },
         'M': {
           legs: { source: require('../assets/clothes/trousers/normal trouser white linen avif/mid/leg/g2.avif'), transform: { x: 0, y: 0, scale: 1 } },
+          // tummy: { source: require('../assets/clothes/trousers/normal trouser white linen avif/mid/tummy/tm2.avif'), transform: { x: 0, y: 0, scale: 1 } },
           torso: { source: require('../assets/clothes/trousers/normal trouser white linen avif/mid/torso/bt2.avif'), transform: { x: 0, y: 0, scale: 1 } }
         },
         'L': {
           legs: { source: require('../assets/clothes/trousers/normal trouser white linen avif/mid/leg/g3.avif'), transform: { x: 0, y: 0, scale: 1, scaleX: 1.02 } },
+          // tummy: { source: require('../assets/clothes/trousers/normal trouser white linen avif/mid/tummy/tm3.avif'), transform: { x: 0, y: 0, scale: 1, scaleX: 1.035 } },
           torso: { source: require('../assets/clothes/trousers/normal trouser white linen avif/mid/torso/bt3.avif'), transform: { x: 0, y: 0, scale: 1, scaleX: 1.035 } }
         },
         'XL': {
           legs: { source: require('../assets/clothes/trousers/normal trouser white linen avif/mid/leg/g4.avif'), transform: { x: 0, y: 0, scale: 1, scaleX: 1.04 } },
+          // tummy: { source: require('../assets/clothes/trousers/normal trouser white linen avif/mid/tummy/tm4.avif'), transform: { x: 0, y: -4, scale: 1, scaleX: 1.06 } },
           torso: { source: require('../assets/clothes/trousers/normal trouser white linen avif/mid/torso/bt4.avif'), transform: { x: 0, y: -4, scale: 1, scaleX: 1.06 } }
         },
         'XXL': {
           legs: { source: require('../assets/clothes/trousers/normal trouser white linen avif/mid/leg/g4.avif'), transform: { x: 0, y: -12, scale: 1, scaleX: 1.07 } },
+          // tummy: { source: require('../assets/clothes/trousers/normal trouser white linen avif/mid/tummy/tm5.avif'), transform: { x: 0, y: -10, scale: 1, scaleX: 1.095 } },
           torso: { source: require('../assets/clothes/trousers/normal trouser white linen avif/mid/torso/bt5.avif'), transform: { x: 0, y: -10, scale: 1, scaleX: 1.095 } }
+        }
+      },
+      'low': {
+        'S': {
+          legs: { source: require('../assets/clothes/trousers/normal trouser white linen avif/low/legs/bl1l.avif'), transform: { x: 0, y: 0, scale: 1 } },
+          torso: { source: require('../assets/clothes/trousers/normal trouser white linen avif/low/torso/bt1l.avif'), transform: { x: 0, y: 0, scale: 1 } }
+        },
+        'M': {
+          legs: { source: require('../assets/clothes/trousers/normal trouser white linen avif/low/legs/bl2l.avif'), transform: { x: 0, y: 0, scale: 1 } },
+          // tummy: { source: require('../assets/clothes/trousers/normal trouser white linen avif/low/tummy/tm2l.avif'), transform: { x: 0, y: 0, scale: 1 } },
+          torso: { source: require('../assets/clothes/trousers/normal trouser white linen avif/low/torso/bt2l.avif'), transform: { x: 0, y: 0, scale: 1 } }
+        },
+        'L': {
+          legs: { source: require('../assets/clothes/trousers/normal trouser white linen avif/low/legs/bl3l.avif'), transform: { x: 0, y: 0, scale: 1, scaleX: 1.02 } },
+          // tummy: { source: require('../assets/clothes/trousers/normal trouser white linen avif/low/tummy/tm3l.avif'), transform: { x: 0, y: 0, scale: 1, scaleX: 1.035 } },
+          torso: { source: require('../assets/clothes/trousers/normal trouser white linen avif/low/torso/bt3l.avif'), transform: { x: 0, y: 0, scale: 1, scaleX: 1.035 } }
+        },
+        'XL': {
+          legs: { source: require('../assets/clothes/trousers/normal trouser white linen avif/low/legs/bl4l.avif'), transform: { x: 0, y: 0, scale: 1, scaleX: 1.04 } },
+          // tummy: { source: require('../assets/clothes/trousers/normal trouser white linen avif/low/tummy/tm4l.avif'), transform: { x: 0, y: -4, scale: 1, scaleX: 1.06 } },
+          torso: { source: require('../assets/clothes/trousers/normal trouser white linen avif/low/torso/bt4l.avif'), transform: { x: 0, y: -4, scale: 1, scaleX: 1.06 } }
+        },
+        'XXL': {
+          legs: { source: require('../assets/clothes/trousers/normal trouser white linen avif/low/legs/bl4l.avif'), transform: { x: 0, y: -12, scale: 1, scaleX: 1.07 } },
+          // tummy: { source: require('../assets/clothes/trousers/normal trouser white linen avif/low/tummy/tm5l.avif'), transform: { x: 0, y: -10, scale: 1, scaleX: 1.095 } },
+          torso: { source: require('../assets/clothes/trousers/normal trouser white linen avif/low/torso/bt5l.avif'), transform: { x: 0, y: -10, scale: 1, scaleX: 1.095 } }
         }
       }
     }
@@ -334,7 +455,7 @@ export const CLOTHING_ASSET_MAP: Record<string, any> = {
         },
         XL: {
           shoulder: {
-            source: require("../assets/clothes/normal white t-shirt avif/sh4.avif"),
+            source: require("../assets/clothes/normal white t-shirt avif/sh1.avif"),
             transform: { x: 0, y: -1, scale: 1, scaleX: 1.02 },
             maskBottom: 70
           },
@@ -2192,12 +2313,12 @@ export const CLOTHING_ASSET_MAP: Record<string, any> = {
         },
         XL: {
           shoulder: {
-            source: require("../assets/clothes/shirts/classic collar normal shirt blue color avif/sh4.png"),
+            source: require("../assets/clothes/shirts/classic collar normal shirt blue color avif/sh1.png"),
             transform: {
               x: 0,
               y: 0,
               scale: 1,
-              scaleX: 1.03
+              scaleX: 1
             }
           },
           torso: {
@@ -2206,9 +2327,18 @@ export const CLOTHING_ASSET_MAP: Record<string, any> = {
               x: 0,
               y: 0,
               scale: 1,
-              scaleX: 1.03
+              scaleX: 1
             },
             maskBottom: 10
+          },
+          tummy: {
+            source: require("../assets/clothes/shirts/classic collar normal shirt blue color avif/tuck tummy/tmy4.avif"),
+            transform: {
+              x: 0,
+              y: 0,
+              scale: 1,
+              scaleX: 1
+            }
           },
           sleeve: {
             source: require("../assets/clothes/shirts/classic collar normal shirt blue color avif/normal full slv/h1.avif"),
@@ -2219,15 +2349,7 @@ export const CLOTHING_ASSET_MAP: Record<string, any> = {
               scaleX: 1
             }
           },
-          tummy: {
-            source: require("../assets/clothes/shirts/classic collar normal shirt blue color avif/tuck tummy/tmy4.avif"),
-            transform: {
-              x: 0,
-              y: 0,
-              scale: 1,
-              scaleX: 1.03
-            }
-          },
+
           back: {
             source: require("../assets/clothes/shirts/classic collar normal shirt blue color avif/back patch/bp3.png"),
             transform: {
@@ -2255,12 +2377,12 @@ export const CLOTHING_ASSET_MAP: Record<string, any> = {
         },
         XXL: {
           shoulder: {
-            source: require("../assets/clothes/shirts/classic collar normal shirt blue color avif/sh3.png"),
+            source: require("../assets/clothes/shirts/classic collar normal shirt blue color avif/sh1.png"),
             transform: {
               x: 0,
               y: 0,
               scale: 1,
-              scaleX: 1.03
+              scaleX: 1
             }
           },
           torso: {
@@ -2269,9 +2391,18 @@ export const CLOTHING_ASSET_MAP: Record<string, any> = {
               x: 0,
               y: 0,
               scale: 1,
-              scaleX: 1.05
+              scaleX: 1
             },
             maskBottom: 10
+          },
+          tummy: {
+            source: require("../assets/clothes/shirts/classic collar normal shirt blue color avif/tuck tummy/tmy5.avif"),
+            transform: {
+              x: 0,
+              y: 0,
+              scale: 1,
+              scaleX: 1
+            }
           },
           sleeve: {
             source: require("../assets/clothes/shirts/classic collar normal shirt blue color avif/normal full slv/h1.avif"),
@@ -2282,15 +2413,7 @@ export const CLOTHING_ASSET_MAP: Record<string, any> = {
 
             }
           },
-          tummy: {
-            source: require("../assets/clothes/shirts/classic collar normal shirt blue color avif/tuck tummy/tmy5.avif"),
-            transform: {
-              x: 0,
-              y: 0,
-              scale: 1,
-              scaleX: 1.05
-            }
-          },
+
           back: {
             source: require("../assets/clothes/shirts/classic collar normal shirt blue color avif/back patch/bp3.png"),
             transform: {
@@ -2954,12 +3077,12 @@ export const CLOTHING_ASSET_MAP: Record<string, any> = {
         },
         XL: {
           shoulder: {
-            source: require("../assets/clothes/shirts/classic collar normal  shirt olive avif/sh4.avif"),
+            source: require("../assets/clothes/shirts/classic collar normal  shirt olive avif/sh1.avif"),
             transform: {
               x: 0,
               y: 0,
               scale: 1,
-              scaleX: 1.03
+              scaleX: 1
             }
           },
           torso: {
@@ -2968,9 +3091,18 @@ export const CLOTHING_ASSET_MAP: Record<string, any> = {
               x: 0,
               y: 0,
               scale: 1,
-              scaleX: 1.03
+              scaleX: 1
             },
             maskBottom: 10
+          },
+          tummy: {
+            source: require("../assets/clothes/shirts/classic collar normal  shirt olive avif/tuck tummy/tmy4.avif"),
+            transform: {
+              x: 0,
+              y: 0,
+              scale: 1,
+              scaleX: 1
+            }
           },
           sleeve: {
             source: require("../assets/clothes/shirts/classic collar normal  shirt olive avif/normal full slv/h1.avif"),
@@ -2981,15 +3113,7 @@ export const CLOTHING_ASSET_MAP: Record<string, any> = {
               scaleX: 1
             }
           },
-          tummy: {
-            source: require("../assets/clothes/shirts/classic collar normal  shirt olive avif/tuck tummy/tmy4.avif"),
-            transform: {
-              x: 0,
-              y: 0,
-              scale: 1,
-              scaleX: 1.03
-            }
-          },
+
           back: {
             source: require("../assets/clothes/shirts/classic collar normal  shirt olive avif/back patch/bp12.avif"),
             transform: {
@@ -3017,12 +3141,12 @@ export const CLOTHING_ASSET_MAP: Record<string, any> = {
         },
         XXL: {
           shoulder: {
-            source: require("../assets/clothes/shirts/classic collar normal  shirt olive avif/sh3.avif"),
+            source: require("../assets/clothes/shirts/classic collar normal  shirt olive avif/sh1.avif"),
             transform: {
               x: 0,
               y: 0,
               scale: 1,
-              scaleX: 1.03
+              scaleX: 1
             }
           },
           torso: {
@@ -3031,9 +3155,18 @@ export const CLOTHING_ASSET_MAP: Record<string, any> = {
               x: 0,
               y: 0,
               scale: 1,
-              scaleX: 1.05
+              scaleX: 1
             },
             maskBottom: 10
+          },
+          tummy: {
+            source: require("../assets/clothes/shirts/classic collar normal  shirt olive avif/tuck tummy/tmy5.avif"),
+            transform: {
+              x: 0,
+              y: 0,
+              scale: 1,
+              scaleX: 1
+            }
           },
           sleeve: {
             source: require("../assets/clothes/shirts/classic collar normal  shirt olive avif/normal full slv/h1.avif"),
@@ -3044,15 +3177,7 @@ export const CLOTHING_ASSET_MAP: Record<string, any> = {
 
             }
           },
-          tummy: {
-            source: require("../assets/clothes/shirts/classic collar normal  shirt olive avif/tuck tummy/tmy5.avif"),
-            transform: {
-              x: 0,
-              y: 0,
-              scale: 1,
-              scaleX: 1.05
-            }
-          },
+
           back: {
             source: require("../assets/clothes/shirts/classic collar normal  shirt olive avif/back patch/bp12.avif"),
             transform: {
@@ -3715,12 +3840,12 @@ export const CLOTHING_ASSET_MAP: Record<string, any> = {
         },
         XL: {
           shoulder: {
-            source: require("../assets/clothes/shirts/classic collar shirt normal black avif/sh4.avif"),
+            source: require("../assets/clothes/shirts/classic collar shirt normal black avif/sh1.avif"),
             transform: {
               x: 0,
               y: 0,
               scale: 1,
-              scaleX: 1.03
+              scaleX: 1
             }
           },
           torso: {
@@ -3729,9 +3854,18 @@ export const CLOTHING_ASSET_MAP: Record<string, any> = {
               x: 0,
               y: 0,
               scale: 1,
-              scaleX: 1.03
+              scaleX: 1
             },
             maskBottom: 10
+          },
+          tummy: {
+            source: require("../assets/clothes/shirts/classic collar shirt normal black avif/tuck tummy/tmy4.avif"),
+            transform: {
+              x: 0,
+              y: 0,
+              scale: 1,
+              scaleX: 1
+            }
           },
           sleeve: {
             source: require("../assets/clothes/shirts/classic collar shirt normal black avif/normal full slv/h1.avif"),
@@ -3742,15 +3876,7 @@ export const CLOTHING_ASSET_MAP: Record<string, any> = {
               scaleX: 1
             }
           },
-          tummy: {
-            source: require("../assets/clothes/shirts/classic collar shirt normal black avif/tuck tummy/tmy4.avif"),
-            transform: {
-              x: 0,
-              y: 0,
-              scale: 1,
-              scaleX: 1.03
-            }
-          },
+
           back: {
             source: require("../assets/clothes/shirts/classic collar shirt normal black avif/back patch/bp12.avif"),
             transform: {
@@ -3778,12 +3904,12 @@ export const CLOTHING_ASSET_MAP: Record<string, any> = {
         },
         XXL: {
           shoulder: {
-            source: require("../assets/clothes/shirts/classic collar shirt normal black avif/sh3.avif"),
+            source: require("../assets/clothes/shirts/classic collar shirt normal black avif/sh1.avif"),
             transform: {
               x: 0,
               y: 0,
               scale: 1,
-              scaleX: 1.03
+              scaleX: 1
             }
           },
           torso: {
@@ -3796,6 +3922,15 @@ export const CLOTHING_ASSET_MAP: Record<string, any> = {
             },
             maskBottom: 10
           },
+          tummy: {
+            source: require("../assets/clothes/shirts/classic collar shirt normal black avif/tuck tummy/tmy5.avif"),
+            transform: {
+              x: 0,
+              y: 0,
+              scale: 1,
+              scaleX: 1
+            }
+          },
           sleeve: {
             source: require("../assets/clothes/shirts/classic collar shirt normal black avif/normal full slv/h1.avif"),
             transform: {
@@ -3805,15 +3940,7 @@ export const CLOTHING_ASSET_MAP: Record<string, any> = {
 
             }
           },
-          tummy: {
-            source: require("../assets/clothes/shirts/classic collar shirt normal black avif/tuck tummy/tmy5.avif"),
-            transform: {
-              x: 0,
-              y: 0,
-              scale: 1,
-              scaleX: 1.05
-            }
-          },
+
           back: {
             source: require("../assets/clothes/shirts/classic collar shirt normal black avif/back patch/bp12.avif"),
             transform: {
@@ -4547,7 +4674,7 @@ export const CLOTHING_ASSET_MAP: Record<string, any> = {
             }
           },
           shoulder: {
-            source: require("../assets/clothes/shirts/Mandarin Collar Shirt  normal dawn blue avif/sh3.avif"),
+            source: require("../assets/clothes/shirts/Mandarin Collar Shirt  normal dawn blue avif/sh1.avif"),
             transform: {
               x: 0,
               y: 0,
@@ -4571,7 +4698,7 @@ export const CLOTHING_ASSET_MAP: Record<string, any> = {
               x: 0,
               y: 0,
               scale: 1,
-              scaleX: 1.12
+              scaleX: 1
             }
           },
           back: {
@@ -4813,7 +4940,7 @@ export const CLOTHING_ASSET_MAP: Record<string, any> = {
         },
         XXL: {
           shoulder: {
-            source: require("../assets/clothes/shirts/Mandarin Collar Shirt  normal dawn blue avif/sh3.avif"),
+            source: require("../assets/clothes/shirts/Mandarin Collar Shirt  normal dawn blue avif/sh1.avif"),
             transform: {
               x: 0,
               y: 0,
@@ -5253,24 +5380,25 @@ export const CLOTHING_ASSET_MAP: Record<string, any> = {
             },
             maskBottom: 10
           },
+          shoulder: {
+            source: require("../assets/clothes/shirts/classic white shirt/sh1.avif"),
+            transform: {
+              x: 0,
+              y: 0,
+              scale: 1,
+              scaleX: 1
+            }
+          },
           tummy: {
             source: require("../assets/clothes/shirts/classic white shirt/tuck tummy/tmy4.avif"),
             transform: {
               x: 0,
               y: 0,
               scale: 1,
-              scaleX: 1.03
+              scaleX: 1
             }
           },
-          shoulder: {
-            source: require("../assets/clothes/shirts/classic white shirt/sh4.avif"),
-            transform: {
-              x: 0,
-              y: -1.5,
-              scale: 1,
-              scaleX: 1.03
-            }
-          },
+
 
           sleeve: {
             source: require("../assets/clothes/shirts/classic white shirt/normal full slv/h1.avif"),
@@ -5321,24 +5449,25 @@ export const CLOTHING_ASSET_MAP: Record<string, any> = {
             },
             maskBottom: 10
           },
+          shoulder: {
+            source: require("../assets/clothes/shirts/classic white shirt/sh1.avif"),
+            transform: {
+              x: 0,
+              y: 0,
+              scale: 1,
+              scaleX: 1
+            }
+          },
           tummy: {
             source: require("../assets/clothes/shirts/classic white shirt/tuck tummy/tmy5.avif"),
             transform: {
               x: 0,
               y: 0,
               scale: 1,
-              scaleX: 1.05
+              scaleX: 1
             }
           },
-          shoulder: {
-            source: require("../assets/clothes/shirts/classic white shirt/sh3.avif"),
-            transform: {
-              x: 0,
-              y: -1.5,
-              scale: 1,
-              scaleX: 1.03
-            }
-          },
+
 
           sleeve: {
             source: require("../assets/clothes/shirts/classic white shirt/normal full slv/h1.avif"),
@@ -5848,7 +5977,7 @@ export const CLOTHING_ASSET_MAP: Record<string, any> = {
         'M': { main: { source: require('../assets/accessories/Shoes/black shoes.png'), transform: { x: 0, y: 0, scale: 1 } } },
         'L': { main: { source: require('../assets/accessories/Shoes/black shoes.png'), transform: { x: 0, y: 0, scale: 1 } } },
         'XL': { main: { source: require('../assets/accessories/Shoes/black shoes.png'), transform: { x: 0, y: -6, scale: 1.035, scaleX: 1.03 } } },
-        'XXL': { main: { source: require('../assets/accessories/Shoes/black shoes.png'), transform: { x: 0, y: -6, scale: 1.045, scaleX: 1.065 } } },
+        'XXL': { main: { source: require('../assets/accessories/Shoes/black shoes.png'), transform: { x: 0, y: -30, scale: 1.10, scaleX: 0.98 } } },
       }
     },
     'black-shoes': {
@@ -5856,8 +5985,8 @@ export const CLOTHING_ASSET_MAP: Record<string, any> = {
         'S': { main: { source: require('../assets/accessories/Shoes/black shoes.png'), transform: { x: 0, y: 0, scale: 1 } } },
         'M': { main: { source: require('../assets/accessories/Shoes/black shoes.png'), transform: { x: 0, y: 0, scale: 1 } } },
         'L': { main: { source: require('../assets/accessories/Shoes/black shoes.png'), transform: { x: 0, y: 0, scale: 1 } } },
-        'XL': { main: { source: require('../assets/accessories/Shoes/black shoes.png'), transform: { x: 0, y: -6, scale: 1.035, scaleX: 1.03 } } },
-        'XXL': { main: { source: require('../assets/accessories/Shoes/black shoes.png'), transform: { x: 0, y: -6, scale: 1.045, scaleX: 1.065 } } },
+        'XL': { main: { source: require('../assets/accessories/Shoes/black shoes.png'), transform: { x: 0, y: 0, scale: 1, scaleX: 1 } } },
+        'XXL': { main: { source: require('../assets/accessories/Shoes/black shoes.png'), transform: { x: 0, y: 0, scale: 1, scaleX: 1 } } },
       }
     },
     'brown-shoes': {
@@ -5865,8 +5994,8 @@ export const CLOTHING_ASSET_MAP: Record<string, any> = {
         'S': { main: { source: require('../assets/accessories/Shoes/brown shoes.png'), transform: { x: 0, y: 0, scale: 1 } } },
         'M': { main: { source: require('../assets/accessories/Shoes/brown shoes.png'), transform: { x: 0, y: 0, scale: 1 } } },
         'L': { main: { source: require('../assets/accessories/Shoes/brown shoes.png'), transform: { x: 0, y: 0, scale: 1 } } },
-        'XL': { main: { source: require('../assets/accessories/Shoes/brown shoes.png'), transform: { x: 0, y: -6, scale: 1.035, scaleX: 0.99 } } },
-        'XXL': { main: { source: require('../assets/accessories/Shoes/brown shoes.png'), transform: { x: 0, y: -6, scale: 1.045, scaleX: 0.98 } } },
+        'XL': { main: { source: require('../assets/accessories/Shoes/brown shoes.png'), transform: { x: 0, y: 0, scale: 1, scaleX: 1 } } },
+        'XXL': { main: { source: require('../assets/accessories/Shoes/brown shoes.png'), transform: { x: 0, y: 0, scale: 1, scaleX: 1 } } },
       }
     },
     'red-shoes': {
@@ -5874,8 +6003,8 @@ export const CLOTHING_ASSET_MAP: Record<string, any> = {
         'S': { main: { source: require('../assets/accessories/Shoes/red shoes.png'), transform: { x: 0, y: 0, scale: 1 } } },
         'M': { main: { source: require('../assets/accessories/Shoes/red shoes.png'), transform: { x: 0, y: 0, scale: 1 } } },
         'L': { main: { source: require('../assets/accessories/Shoes/red shoes.png'), transform: { x: 0, y: 0, scale: 1 } } },
-        'XL': { main: { source: require('../assets/accessories/Shoes/red shoes.png'), transform: { x: 0, y: -6, scale: 1.035, scaleX: 1.03 } } },
-        'XXL': { main: { source: require('../assets/accessories/Shoes/red shoes.png'), transform: { x: 0, y: -6, scale: 1.045, scaleX: 1.065 } } },
+        'XL': { main: { source: require('../assets/accessories/Shoes/red shoes.png'), transform: { x: 0, y: 0, scale: 1, scaleX: 1 } } },
+        'XXL': { main: { source: require('../assets/accessories/Shoes/red shoes.png'), transform: { x: 0, y: 0, scale: 1, scaleX: 1 } } },
       }
     },
   },
@@ -5904,12 +6033,12 @@ export const CLOTHING_ASSET_MAP: Record<string, any> = {
   cap: {
     'cap': {
       'normal': {
-        'XS': { main: { source: require('../assets/accessories/cap/scap.png'), transform: { x: 0, y: -6, scale: 1.015 } } },
-        'S': { main: { source: require('../assets/accessories/cap/scap.png'), transform: { x: 0, y: -6, scale: 1.015 } } },
-        'M': { main: { source: require('../assets/accessories/cap/mcap.png'), transform: { x: 0, y: -6, scale: 1 } } },
-        'L': { main: { source: require('../assets/accessories/cap/mcap.png'), transform: { x: 0, y: -6, scale: 1 } } },
-        'XL': { main: { source: require('../assets/accessories/cap/hcap.png'), transform: { x: 0, y: 1, scale: 1 } } },
-        'XXL': { main: { source: require('../assets/accessories/cap/hcap.png'), transform: { x: 0, y: 2, scale: 1 } } },
+        'XS': { main: { source: require('../assets/accessories/cap/hcap.png') } },
+        'S': { main: { source: require('../assets/accessories/cap/hcap.png') } },
+        'M': { main: { source: require('../assets/accessories/cap/mcap.png') } },
+        'L': { main: { source: require('../assets/accessories/cap/mcap.png') } },
+        'XL': { main: { source: require('../assets/accessories/cap/scap.png') } },
+        'XXL': { main: { source: require('../assets/accessories/cap/scap.png') } },
       }
     },
     'red-cap': {
@@ -5926,43 +6055,43 @@ export const CLOTHING_ASSET_MAP: Record<string, any> = {
   scarf: {
     'scarf': {
       'normal': {
-        'S': { main: { source: require('../assets/accessories/scarf/mscarf.png'), transform: { x: 0, y: 0, scale: 0.99, scaleX: 1.09 } } },
+        'S': { main: { source: require('../assets/accessories/scarf/hscarf.png') } },
         'M': { main: { source: require('../assets/accessories/scarf/mscarf.png') } },
         'L': { main: { source: require('../assets/accessories/scarf/mscarf.png') } },
-        'XL': { main: { source: require('../assets/accessories/scarf/mscarf.png'), transform: { x: 0, y: 0, scale: 0.97 } } },
-        'XXL': { main: { source: require('../assets/accessories/scarf/mscarf.png'), transform: { x: 0, y: 3, scale: 0.99, scaleX: 1.0 } } },
+        'XL': { main: { source: require('../assets/accessories/scarf/sscarf.png') } },
+        'XXL': { main: { source: require('../assets/accessories/scarf/sscarf.png') } },
       }
     }
   },
   glasses: {
     'goggles1': {
       'normal': {
-        'XS': { main: { source: require('../assets/accessories/goggles1/sgoggles.png'), transform: { x: 0, y: -8, scale: 1, scaleX: 0.95 } } },
-        'S': { main: { source: require('../assets/accessories/goggles1/sgoggles.png'), transform: { x: 0, y: -4, scale: 1, scaleX: 1 } } },
-        'M': { main: { source: require('../assets/accessories/goggles1/mgoggles.png'), transform: { x: 0, y: 0, scale: 1, scaleX: 0.95 } } },
-        'L': { main: { source: require('../assets/accessories/goggles1/mgoggles.png'), transform: { x: -1, y: 0, scale: 1, scaleX: 0.94 } } },
-        'XL': { main: { source: require('../assets/accessories/goggles1/hgoggles.png'), transform: { x: 0, y: 3, scale: 1, scaleX: 1 } } },
-        'XXL': { main: { source: require('../assets/accessories/goggles1/hgoggles.png'), transform: { x: 0, y: 3, scale: 1, scaleX: 0.93 } } },
+        'XS': { main: { source: require('../assets/accessories/goggles1/hgoggles.png'), transform: { x: 0, y: 0, scale: 1 } } },
+        'S': { main: { source: require('../assets/accessories/goggles1/hgoggles.png'), transform: { x: 0, y: 0, scale: 1 } } },
+        'M': { main: { source: require('../assets/accessories/goggles1/mgoggles.png'), transform: { x: 0, y: 0, scale: 1 } } },
+        'L': { main: { source: require('../assets/accessories/goggles1/mgoggles.png'), transform: { x: -1, y: 0, scale: 1 } } },
+        'XL': { main: { source: require('../assets/accessories/goggles1/sgoggles.png'), transform: { x: 0, y: 0, scale: 1 } } },
+        'XXL': { main: { source: require('../assets/accessories/goggles1/sgoggles.png'), transform: { x: 0, y: 0, scale: 1 } } },
       }
     },
     'goggles2': {
       'normal': {
-        'XS': { main: { source: require('../assets/accessories/goggles2/sgoggles.png'), transform: { x: 0, y: -10, scale: 1 } } },
-        'S': { main: { source: require('../assets/accessories/goggles2/sgoggles.png'), transform: { x: 0, y: -10, scale: 1 } } },
-        'M': { main: { source: require('../assets/accessories/goggles2/mgoggles.png'), transform: { x: 0, y: -5, scale: 1 } } },
-        'L': { main: { source: require('../assets/accessories/goggles2/mgoggles.png'), transform: { x: -1, y: -5, scale: 1 } } },
-        'XL': { main: { source: require('../assets/accessories/goggles2/hgoggles.png'), transform: { x: 0, y: 1, scale: 1 } } },
-        'XXL': { main: { source: require('../assets/accessories/goggles2/hgoggles.png'), transform: { x: 0, y: 2, scale: 1, scaleX: 0.93 } } },
+        'XS': { main: { source: require('../assets/accessories/goggles2/hgoggles.png'), transform: { x: 0, y: 0, scale: 1 } } },
+        'S': { main: { source: require('../assets/accessories/goggles2/hgoggles.png'), transform: { x: 0, y: 0, scale: 1 } } },
+        'M': { main: { source: require('../assets/accessories/goggles2/mgoggles.png'), transform: { x: 0, y: 0, scale: 1 } } },
+        'L': { main: { source: require('../assets/accessories/goggles2/hgoggles.png'), transform: { x: -2, y: 0, scale: 1 } } },
+        'XL': { main: { source: require('../assets/accessories/goggles2/mgoggles.png'), transform: { x: 0, y: 0, scale: 1 } } },
+        'XXL': { main: { source: require('../assets/accessories/goggles2/mgoggles.png'), transform: { x: 0, y: 0, scale: 1 } } },
       }
     },
     'goggles3': {
       'normal': {
-        'XS': { main: { source: require('../assets/accessories/goggles3/sgoggles.png'), transform: { x: 0, y: -10, scale: 1 } } },
-        'S': { main: { source: require('../assets/accessories/goggles3/sgoggles.png'), transform: { x: 0, y: -8, scale: 1, scaleX: 1 } } },
-        'M': { main: { source: require('../assets/accessories/goggles3/mgoggles.png'), transform: { x: 0, y: -4, scale: 1, scaleX: 0.95 } } },
-        'L': { main: { source: require('../assets/accessories/goggles3/mgoggles.png'), transform: { x: -1, y: -4, scale: 1 } } },
-        'XL': { main: { source: require('../assets/accessories/goggles3/hgoggles.png'), transform: { x: 0, y: 1, scale: 1 } } },
-        'XXL': { main: { source: require('../assets/accessories/goggles3/hgoggles.png'), transform: { x: 0, y: 2, scale: 1, scaleX: 0.93 } } },
+        'XS': { main: { source: require('../assets/accessories/goggles3/hgoggles.png'), transform: { x: 0, y: 0, scale: 1 } } },
+        'S': { main: { source: require('../assets/accessories/goggles3/hgoggles.png'), transform: { x: 0, y: 0, scale: 1 } } },
+        'M': { main: { source: require('../assets/accessories/goggles3/mgoggles.png'), transform: { x: 0, y: 0, scale: 1 } } },
+        'L': { main: { source: require('../assets/accessories/goggles3/hgoggles.png'), transform: { x: 0, y: 0, scale: 1 } } },
+        'XL': { main: { source: require('../assets/accessories/goggles3/mgoggles.png'), transform: { x: 0, y: 0, scale: 1 } } },
+        'XXL': { main: { source: require('../assets/accessories/goggles3/mgoggles.png'), transform: { x: 0, y: 0, scale: 1 } } },
       }
     }
   },
@@ -6010,7 +6139,7 @@ export const CLOTHING_ASSET_MAP: Record<string, any> = {
       },
       unbuttoned_untucked: {
         S: {
-          shoulder: { source: require('../assets/clothes/Cream Jacket png avif/jksh2.avif'), transform: { x: 0, y: 0, scale: 1 } },
+          shoulder: { source: require('../assets/clothes/Cream Jacket png avif/jksh4.avif'), transform: { x: 0, y: 0, scale: 1 } },
           torso: { source: require('../assets/clothes/Cream Jacket png avif/open/jkfo1.avif'), transform: { x: 0, y: 0, scale: 1 } },
           sleeve: { source: require('../assets/clothes/Cream Jacket png avif/arms/jks1.avif'), transform: { x: 0, y: 0, scale: 1 } },
           back: { source: require('../assets/clothes/Cream Jacket png avif/bnp.avif'), transform: { x: 0, y: 0, scale: 1 } },
@@ -6018,23 +6147,23 @@ export const CLOTHING_ASSET_MAP: Record<string, any> = {
           cuff: { source: require('../assets/clothes/Cream Jacket png avif/arms/bpal.avif'), transform: { x: 0, y: 0, scale: 1 } }
         },
         M: {
-          shoulder: { source: require('../assets/clothes/Cream Jacket png avif/jksh2.avif'), transform: { x: 0, y: 0, scale: 1 } },
-          torso: { source: require('../assets/clothes/Cream Jacket png avif/open/jkfo2.avif'), transform: { x: 0, y: 0, scale: 1 } },
+          shoulder: { source: require('../assets/clothes/Cream Jacket png avif/jksh3.avif'), transform: { x: 0, y: -2, scale: 1, scaleX: 1 } },
+          torso: { source: require('../assets/clothes/Cream Jacket png avif/open/jkfo3.avif'), transform: { x: 0, y: 0, scale: 1 } },
           sleeve: { source: require('../assets/clothes/Cream Jacket png avif/arms/jkm1.avif'), transform: { x: 0, y: 0, scale: 1 } },
           back: { source: require('../assets/clothes/Cream Jacket png avif/bnp.avif'), transform: { x: 0, y: 0, scale: 1 } },
           collar: { source: require('../assets/clothes/Cream Jacket png avif/jk2.avif'), transform: { x: 0, y: 0, scale: 1, scaleX: 0.98 } },
           cuff: { source: require('../assets/clothes/Cream Jacket png avif/arms/bpal.avif'), transform: { x: 0, y: 0, scale: 1 } }
         },
         L: {
-          shoulder: { source: require('../assets/clothes/Cream Jacket png avif/jksh2.avif'), transform: { x: 0, y: 0, scale: 1 } },
+          shoulder: { source: require('../assets/clothes/Cream Jacket png avif/jksh3.avif'), transform: { x: 0, y: -2, scale: 1, scaleX: 1.01 } },
           torso: { source: require('../assets/clothes/Cream Jacket png avif/open/jkfo3.avif'), transform: { x: 0, y: 0, scale: 1 } },
           sleeve: { source: require('../assets/clothes/Cream Jacket png avif/arms/jka1.avif'), transform: { x: 0, y: 0, scale: 1 } },
           back: { source: require('../assets/clothes/Cream Jacket png avif/bnp.avif'), transform: { x: 0, y: 0, scale: 1, scaleX: 0.92 } },
-          collar: { source: require('../assets/clothes/Cream Jacket png avif/jk3.avif'), transform: { x: 0, y: 0, scale: 1 } },
+          collar: { source: require('../assets/clothes/Cream Jacket png avif/jk2.avif'), transform: { x: 0, y: 0, scale: 1 } },
           cuff: { source: require('../assets/clothes/Cream Jacket png avif/arms/bpal.avif'), transform: { x: 0, y: 0, scale: 1 } }
         },
         XL: {
-          shoulder: { source: require('../assets/clothes/Cream Jacket png avif/jksh4.avif'), transform: { x: 0, y: 0, scale: 1 } },
+          shoulder: { source: require('../assets/clothes/Cream Jacket png avif/jksh1.avif'), transform: { x: 0, y: 0, scale: 1 } },
           torso: { source: require('../assets/clothes/Cream Jacket png avif/open/jkfo4.avif'), transform: { x: 0, y: 0, scale: 1, scaleX: 0.96 } },
           sleeve: { source: require('../assets/clothes/Cream Jacket png avif/arms/jkh1.avif'), transform: { x: 0, y: 0, scale: 1 } },
           back: { source: require('../assets/clothes/Cream Jacket png avif/bhy.avif'), transform: { x: 0, y: 2, scale: 1, scaleX: 0.92 } },
@@ -6042,7 +6171,7 @@ export const CLOTHING_ASSET_MAP: Record<string, any> = {
           cuff: { source: require('../assets/clothes/Cream Jacket png avif/arms/bphy.avif'), transform: { x: 0, y: 0, scale: 1 } }
         },
         XXL: {
-          shoulder: { source: require('../assets/clothes/Cream Jacket png avif/jksh4.avif'), transform: { x: 0, y: 0, scale: 1, scaleX: 1.02 } },
+          shoulder: { source: require('../assets/clothes/Cream Jacket png avif/jksh1.avif'), transform: { x: 0, y: 0, scale: 1, scaleX: 1 } },
           torso: { source: require('../assets/clothes/Cream Jacket png avif/open/jkfo5.avif'), transform: { x: 0, y: 0, scale: 1, scaleX: 1.05 } },
           sleeve: { source: require('../assets/clothes/Cream Jacket png avif/arms/jkh1.avif'), transform: { x: 0, y: 0, scale: 1, scaleX: 1.01 } },
           back: { source: require('../assets/clothes/Cream Jacket png avif/bhy.avif'), transform: { x: 0, y: 2, scale: 1, scaleX: 0.94 } },
@@ -7110,6 +7239,10 @@ export const getGarmentPatches = (
     if (isTieVariant) {
       assetVariant = assetVariant.slice(0, -4);
     }
+    // Support 'mid' trouser variant alias -> 'normal' (mid-rise) when 'mid' is requested
+    if (category === 'trouser' && assetVariant === 'mid' && !garmentMap['mid'] && garmentMap['normal']) {
+      assetVariant = 'normal';
+    }
     if (!garmentMap[assetVariant]) {
       if (assetVariant === 'unbuttoned_untucked' && garmentMap['untucked']) {
         assetVariant = 'untucked';
@@ -7413,6 +7546,8 @@ export const getGarmentPatches = (
     if (category === 'trouser') {
       if (part === 'torso') z = 102; // Waistband/hips over legs (100)
       if (part === 'tummy') z = 105; // Waistband over base trouser
+      if (part === 'tummy') z = 101; // Hip/tummy coverage over legs (100) and behind torso waistband (105)
+      if (part === 'torso') z = 105; // Waistband/hips over tummy (101) and legs (100)
     }
     if (category === 'jacket') {
       if (part === 'back') z = 0; // Behind body
