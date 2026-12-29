@@ -155,6 +155,15 @@ export const AvatarProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   const setCustomAvatar = (uri: string | null, metadata: any | null) => {
     setAvatarUri(uri);
     setAvatarMetadata(metadata);
+
+    // Reset any clothing draped on the previous avatar so the newly generated avatar starts clean
+    if (uri) {
+      hasExplicitTshirt.current = false;
+      setSelectedCombo(null);
+      clearDynamicSelections();
+      setSelectedProducts({ ...DEFAULT_PRODUCTS });
+    }
+
     if (metadata?.detectedSize) {
       const validSizes: Size[] = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
       const detected = String(metadata.detectedSize).toUpperCase() as Size;
@@ -165,6 +174,10 @@ export const AvatarProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     }
     if (metadata && metadata.sizeCode) {
       // Fallback sizing group matching when detectedSize is absent
+      if (metadata.sizeCode === 'A' && metadata.tummyIndex === 4) {
+        setSize('XL');
+        return;
+      }
       const mapping: Record<string, Size> = {
         S: 'S',
         M: 'M',

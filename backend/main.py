@@ -270,6 +270,11 @@ def process_image(
             tummy_to_torso = None
             chest_to_torso = None
             arm_to_shoulder = None
+            leg_to_torso = None
+            height_to_torso = None
+
+            if user_height_cm > 0:
+                metrics["user_height_cm"] = round(float(user_height_cm), 1)
 
             try:
                 seg = get_image_segmenter()
@@ -305,6 +310,18 @@ def process_image(
                             return None
                         return run_w
 
+                    def limb_run_width(y_pos: int, x_pos: int, max_ratio: float) -> float | None:
+                        if not (0 <= y_pos < height and 0 <= x_pos < width) or not fg_mask[y_pos, x_pos]:
+                            return None
+                        row = fg_mask[y_pos, :]
+                        ll, lr = x_pos, x_pos
+                        while ll > 0 and row[ll - 1]:
+                            ll -= 1
+                        while lr < width - 1 and row[lr + 1]:
+                            lr += 1
+                        w = float(lr - ll + 1)
+                        return w if w < user_shoulder_w * max_ratio else None
+
                     chest_w = torso_run_width(int(sy + 0.28 * th))
                     tummy_w = torso_run_width(int(sy + 0.65 * th))
                     waist_w = torso_run_width(int(sy + 0.85 * th))
@@ -323,17 +340,31 @@ def process_image(
                     if lms[13].visibility >= 0.5 and lms[11].visibility >= 0.5:
                         arm_y = int((lms[11].y + lms[13].y) * 0.5 * height)
                         arm_x = int((lms[11].x + lms[13].x) * 0.5 * width)
-                        if 0 <= arm_y < height and 0 <= arm_x < width and fg_mask[arm_y, arm_x]:
-                            row = fg_mask[arm_y, :]
-                            al, ar = arm_x, arm_x
-                            while al > 0 and row[al - 1]:
-                                al -= 1
-                            while ar < width - 1 and row[ar + 1]:
-                                ar += 1
-                            arm_w = float(ar - al + 1)
-                            if arm_w < user_shoulder_w * 0.55:
-                                arm_to_shoulder = arm_w / max(1.0, user_shoulder_w)
-                                metrics["arm_to_shoulder"] = round(arm_to_shoulder, 3)
+                        arm_w = limb_run_width(arm_y, arm_x, 0.55)
+                        if arm_w is not None:
+                            arm_to_shoulder = arm_w / max(1.0, user_shoulder_w)
+                            metrics["arm_to_shoulder"] = round(arm_to_shoulder, 3)
+
+                    # Measure thigh/leg thickness near hip-knee midpoint when full body is visible
+                    thigh_widths = []
+                    for hip_idx, knee_idx in ((23, 25), (24, 26)):
+                        if lms[hip_idx].visibility >= 0.5 and lms[knee_idx].visibility >= 0.5:
+                            thigh_y = int((lms[hip_idx].y + lms[knee_idx].y) * 0.5 * height)
+                            thigh_x = int((lms[hip_idx].x + lms[knee_idx].x) * 0.5 * width)
+                            tw = limb_run_width(thigh_y, thigh_x, 0.65)
+                            if tw is not None:
+                                thigh_widths.append(tw)
+                    if thigh_widths:
+                        leg_to_torso = (sum(thigh_widths) / len(thigh_widths)) / th
+                        metrics["leg_to_torso"] = round(leg_to_torso, 3)
+
+                    # Measure full-body vertical span (nose to ankles) when ankles are visible
+                    ankle_ys = [lms[idx].y * height for idx in (27, 28) if lms[idx].visibility >= 0.5]
+                    if ankle_ys and hips_visible:
+                        full_body_h = (sum(ankle_ys) / len(ankle_ys)) - nose[1]
+                        if full_body_h > th * 1.5:
+                            height_to_torso = full_body_h / th
+                            metrics["height_to_torso"] = round(height_to_torso, 3)
             except Exception as seg_err:
                 print(f"Size detection segmentation fallback: {seg_err}")
 
@@ -359,6 +390,18 @@ def process_image(
             if arm_to_shoulder is not None:
                 # Subtle adjustment for noticeably slim or broad arms
                 score += (arm_to_shoulder - 0.24) * 0.18
+
+            if leg_to_torso is not None:
+                # Subtle adjustment for slim vs. broad thighs/legs
+                score += (leg_to_torso - 0.36) * 0.15
+
+            if body_ratio > 0:
+                # Account for broad vs. narrow shoulders relative to torso height
+                score += np.clip((body_ratio - 0.64) * 0.10, -0.02, 0.025)
+
+            if user_height_cm > 100:
+                # Subtle height nudge for borderline builds without overriding body proportions
+                score += float(np.clip((user_height_cm - 175.0) * 0.002, -0.025, 0.03))
 
             metrics["size_score"] = round(float(score), 3)
 
@@ -787,8 +830,26 @@ def process_image(
                 if swapped_img.shape[:2] != (CROP_H, crop_w):
                     swapped_img = cv2.resize(swapped_img, (crop_w, CROP_H), interpolation=cv2.INTER_LANCZOS4)
 
-                # Preserve transparency: retain avatar body alpha, and use segmented head mask
-                # so the user's hair, head volume, jawline, and beard are preserved without clipping or ghost silhouettes
+                # Construct head-only 2D blend mask FIRST so both alpha and RGB strictly exclude the neck & trapezius.
+                # On the 1100x3000 canvas, A/FACE.webp jawline spans y=485..572 (center x=550), while C/C1..C3 neck
+                # already starts at y=485..515 and flares into trapezius by y=575.
+                # Therefore:
+                #   - y < 485: 100% swapped_img (head, face, ears, hair)
+                #   - 485 <= y < 568: jawline/chin envelope only; neck sides & below y=568 stay 100% body-patch skin
+                #   - y >= 568: 0% swapped_img (entire neck, trapezius & shoulders from body patches)
+                weight_map = np.zeros((CROP_H, crop_w), dtype=np.float32)
+                weight_map[:485, :] = 1.0
+
+                ys = np.arange(485, 568, dtype=np.float32)
+                v_factors = np.clip((566.0 - ys) / 51.0, 0.0, 1.0)  # 1.0 for y<=515, tapers to 0.0 at y=566
+                xs = np.arange(crop_w, dtype=np.float32)
+                dxs = np.abs(xs - 550.0)
+                jaw_half_w = 115.0 - 80.0 * ((ys - 485.0) / 81.0)  # tapers from 115px at y=485 to 35px at y=566
+                h_factors = np.clip((jaw_half_w[:, None] - dxs[None, :]) / 20.0, 0.0, 1.0)
+                weight_map[485:568, :] = v_factors[:, None] * h_factors
+
+                # Preserve transparency: retain body-patch alpha everywhere outside the head/chin envelope,
+                # and use segmented head alpha only where weight_map > 0.
                 base_alpha = visible_avatar[:, :, 3].copy()
                 final_alpha = base_alpha.copy()
 
@@ -802,46 +863,23 @@ def process_image(
                     if seg_result.confidence_masks and len(seg_result.confidence_masks) > 0:
                         conf_mask = seg_result.confidence_masks[0].numpy_view()
                         seg_alpha = np.clip(conf_mask * 255.0, 0, 255).astype(np.uint8)
-                        # Head, hair, and beard/chin: y < 575 uses swapped head segmentation
-                        # This preserves the user's actual head silhouette & beard without ghost base avatar ears/hair
-                        final_alpha[:575, :] = seg_alpha[:575, :]
-                        # Smooth alpha transition across neck: 575 <= y < 650
-                        ys_alpha = np.arange(575, 650, dtype=np.float32)
-                        v_alpha = (650.0 - ys_alpha) / 75.0
-                        for i, y_idx in enumerate(range(575, 650)):
-                            v = v_alpha[i]
-                            final_alpha[y_idx, :] = np.clip(
-                                seg_alpha[y_idx, :].astype(np.float32) * v + base_alpha[y_idx, :].astype(np.float32) * (1.0 - v),
-                                0, 255
-                            ).astype(np.uint8)
+                        final_alpha[:CROP_H, :] = np.clip(
+                            seg_alpha[:CROP_H, :].astype(np.float32) * weight_map +
+                            base_alpha[:CROP_H, :].astype(np.float32) * (1.0 - weight_map),
+                            0, 255
+                        ).astype(np.uint8)
                 except Exception as seg_err:
                     print(f"Warning: MediaPipe segmentation fallback: {seg_err}")
                     # Color distance fallback for head region against bg_color
-                    diff = np.linalg.norm(swapped_img[:575, :].astype(np.float32) - bg_color.astype(np.float32), axis=2)
+                    diff = np.linalg.norm(swapped_img[:CROP_H, :].astype(np.float32) - bg_color.astype(np.float32), axis=2)
                     hair_mask = np.clip((diff - 12.0) / 15.0 * 255.0, 0, 255).astype(np.uint8)
-                    final_alpha[:575, :] = hair_mask
+                    final_alpha[:CROP_H, :] = np.clip(
+                        hair_mask.astype(np.float32) * weight_map +
+                        base_alpha[:CROP_H, :].astype(np.float32) * (1.0 - weight_map),
+                        0, 255
+                    ).astype(np.uint8)
 
                 # Composite the swapped head + hair onto visible_avatar
-                # Construct smooth 2D composite blend mask for head & neck:
-                # weight = 1.0 (swapped_img: face/hair/beard/chin) -> weight = 0.0 (clean visible_avatar body & shoulders)
-                weight_map = np.zeros((CROP_H, crop_w), dtype=np.float32)
-
-                # Head, hair, beard and chin: y < 575 is 100% swapped_img
-                weight_map[:575, :] = 1.0
-
-                # Neck transition: 575 <= y < 650
-                # Neck center is x=550, half-width ~ 100px (x=450 to 650)
-                # Outer shoulders (|x - 550| >= 125) are 0.0 (clean visible_avatar skin/collar)
-                ys = np.arange(575, 650, dtype=np.float32)
-                v_factors = (650.0 - ys) / 75.0  # shape: (75,)
-
-                xs = np.arange(crop_w, dtype=np.float32)
-                dxs = np.abs(xs - 550.0)  # shape: (crop_w,)
-                h_factors = np.clip((125.0 - dxs) / 25.0, 0.0, 1.0)  # 1.0 if dx<=100, 0.0 if dx>=125
-
-                weight_map[575:650, :] = v_factors[:, None] * h_factors[None, :]
-
-                # Composite using the smooth 2D blend mask
                 final_bgr = visible_avatar[:, :, :3].copy()
                 weight_3d = weight_map[:, :, None]
                 final_bgr[:CROP_H, :] = (swapped_img.astype(np.float32) * weight_3d +

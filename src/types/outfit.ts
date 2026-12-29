@@ -10,6 +10,7 @@ export interface OutfitCombo {
     shirt?: string;
     variant?: 'buttoned_tucked' | 'unbuttoned_untucked';
     trouser?: string;
+    belt?: string;
     shorts?: string;
     sweater?: string;
     coat?: string;

@@ -143,7 +143,7 @@ export const LegacyTryOnFlow: React.FC<Props> = ({ onClose }) => {
         formData.append('selfie_image', selfieBlob, 'selfie.png');
         formData.append('body_image', bodyBlob, 'body.png');
         formData.append('user_height', height);
-        formData.append('size', size);
+        formData.append('size', 'auto');
         formData.append('body_type', bodyType);
 
         const res = await fetch(API_CONFIG.PROCESS_AVATAR, {

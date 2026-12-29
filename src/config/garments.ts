@@ -2,6 +2,7 @@ export enum RenderLayer {
   BODY = 0,
   TROUSER = 100,
   SHORTS = 100,
+  BELT = 106,
   TSHIRT = 110,
   SHIRT = 200,
   WATCH = 200,
@@ -84,6 +85,12 @@ export const GARMENT_META = {
   },
   tie: {
     layer: RenderLayer.TIE,
+    variants: {
+      normal: { occludes: [] }
+    }
+  },
+  belt: {
+    layer: RenderLayer.BELT,
     variants: {
       normal: { occludes: [] }
     }

@@ -324,7 +324,7 @@ const AvatarCanvas = () => {
   // Preload all size assets for equipped items & body size presets in the background
   useEffect(() => {
     const ALL_SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
-    const CATEGORIES = ['tshirt', 'shirt', 'trouser', 'shorts', 'sweater', 'coat', 'jacket', 'tie', 'scarf', 'shoes', 'cap', 'bag', 'watch', 'glasses'];
+    const CATEGORIES = ['tshirt', 'shirt', 'trouser', 'belt', 'shorts', 'sweater', 'coat', 'jacket', 'tie', 'scarf', 'shoes', 'cap', 'bag', 'watch', 'glasses'];
     const sourcesToPreload = new Set<any>();
 
     ALL_SIZES.forEach(sz => {
@@ -427,7 +427,7 @@ const AvatarCanvas = () => {
 
     if (Object.keys(activeOutfit).length > 0) {
       const hasJacket = !!(activeOutfit.jacket || activeOutfit.coat || activeOutfit.sweater);
-      ['tshirt', 'shirt', 'trouser', 'shorts', 'sweater', 'coat', 'jacket', 'tie', 'scarf', 'shoes', 'cap', 'bag', 'watch', 'glasses'].forEach(category => {
+      ['tshirt', 'shirt', 'trouser', 'belt', 'shorts', 'sweater', 'coat', 'jacket', 'tie', 'scarf', 'shoes', 'cap', 'bag', 'watch', 'glasses'].forEach(category => {
         const garment = activeOutfit[category];
         if (garment) {
           // Custom uploaded-photo avatars always use A/FACE.webp (M head geometry) for all body sizes
@@ -451,11 +451,20 @@ const AvatarCanvas = () => {
 
       if (activeOutfit.shirt && activeOutfit.tshirt) {
         ['tshirt_shoulder', 'tshirt_back', 'tshirt_sleeve'].forEach(p => occludedParts.add(p));
-        garmentPatches = garmentPatches.map(p =>
-          p.category === 'tshirt' && (p.part === 'torso' || p.part === 'tuck_torso')
-            ? { ...p, maskLeft: 40, maskRight: 40 }
-            : p
-        );
+        const shirtVariant = ((activeOutfit.shirt as any).variant || 'buttoned_tucked') as string;
+        if (shirtVariant.startsWith('buttoned') || activeOutfit.tie) {
+          occludedParts.add('tshirt_torso');
+          occludedParts.add('tshirt_tuck_torso');
+        } else {
+          garmentPatches = garmentPatches.map(p =>
+            p.category === 'tshirt' && (p.part === 'torso' || p.part === 'tuck_torso')
+              ? { ...p, maskLeft: 40, maskRight: 40 }
+              : p
+          );
+        }
+      }
+      if (activeOutfit.tie) {
+        occludedParts.add('shirt_buttons');
       }
 
       if (activeOutfit.jacket?.id === 'grey-sweater' || activeOutfit.sweater?.id === 'grey-sweater') {
@@ -554,6 +563,42 @@ const AvatarCanvas = () => {
           occludedParts.add('sweater_shirt_neck');
         }
       }
+
+      // When an untucked outer top (t-shirt, closed untucked shirt, sweater, or closed jacket/coat)
+      // covers the waist, clip the trouser/shorts waistband & belt-loop ("hook") area and belt so
+      // they never poke out on the left/right edges across any size (S-XXL).
+      const hasSweater =
+        activeOutfit.jacket?.id === 'grey-sweater' || activeOutfit.sweater?.id === 'grey-sweater';
+      const hasClosedJacket =
+        (!!activeOutfit.jacket &&
+          activeOutfit.jacket.id !== 'grey-sweater' &&
+          ((activeOutfit.jacket as any).variant || 'normal') !== 'unbuttoned_untucked') ||
+        (!!activeOutfit.coat &&
+          ((activeOutfit.coat as any).variant || 'normal') !== 'unbuttoned_untucked');
+      const shirtVar = ((activeOutfit.shirt as any)?.variant || 'buttoned_tucked') as string;
+      const isShirtTucked = !!activeOutfit.shirt && (shirtVar.startsWith('buttoned') || !!activeOutfit.tie);
+      const hasClosedUntuckedShirt =
+        !!activeOutfit.shirt && shirtVar === 'untucked' && !activeOutfit.tie;
+      const tshirtVar = ((activeOutfit.tshirt as any)?.variant || 'untucked') as string;
+      const hasUntuckedTshirt =
+        !!activeOutfit.tshirt && !tshirtVar.startsWith('buttoned') && !isShirtTucked;
+
+      if (hasSweater || hasClosedJacket || hasClosedUntuckedShirt || hasUntuckedTshirt) {
+        const waistMaskTop = hasClosedJacket || hasUntuckedTshirt || hasClosedUntuckedShirt ? 48 : 46;
+        garmentPatches = garmentPatches.map(p => {
+          if (
+            ((p.category === 'trouser' || p.category === 'shorts') &&
+              (p.part === 'torso' || p.part === 'tummy')) ||
+            p.category === 'belt'
+          ) {
+            return {
+              ...p,
+              maskTop: Math.max(p.maskTop ?? 0, waistMaskTop),
+            };
+          }
+          return p;
+        });
+      }
     }
 
     const sorted = [
@@ -612,6 +657,17 @@ const AvatarCanvas = () => {
         const aOrder = SHIRT_ORDER[a.part] || 50;
         const bOrder = SHIRT_ORDER[b.part] || 50;
         return aOrder - bOrder;
+      }
+
+      // Enforce sequential trouser draping: 1 torso, 2 leg/legs, 3 tummy
+      if (a.category === 'trouser' && b.category === 'trouser') {
+        const TROUSER_ORDER: Record<string, number> = {
+          torso: 1,
+          legs: 2,
+          leg: 2,
+          tummy: 3,
+        };
+        return (TROUSER_ORDER[a.part] || 50) - (TROUSER_ORDER[b.part] || 50);
       }
 
       return 0;

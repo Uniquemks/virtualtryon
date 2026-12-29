@@ -10,6 +10,7 @@ export const workday: OutfitCombo = {
     variant: 'buttoned_tucked',
     tie: 'black-tie',
     trouser: 'black-trouser',
+    belt: 'black-belt',
     bag: 'bag',
     shoes: 'black-shoes',
     watch: 'watch',

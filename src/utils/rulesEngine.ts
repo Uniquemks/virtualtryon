@@ -5,6 +5,7 @@ export interface OutfitSelection {
   tshirt?: string | null;
   shirt?: string | null;
   trouser?: string | null;
+  belt?: string | null;
   shorts?: string | null;
   sweater?: string | null;
   coat?: string | null;
@@ -22,6 +23,7 @@ export interface RenderOutfit {
   tshirt?: { id: string; variant?: 'untucked' | 'buttoned_tucked' };
   shirt?: { id: string; variant?: 'buttoned_tucked' | 'unbuttoned_untucked' | 'untucked' | 'buttoned_tucked_tie' | 'unbuttoned_untucked_tie' };
   trouser?: { id: string; variant?: 'normal' };
+  belt?: { id: string };
   shorts?: { id: string; variant?: 'normal' };
   sweater?: { id: string };
   coat?: { id: string };
@@ -36,7 +38,7 @@ export interface RenderOutfit {
 }
 
 export function resolveOutfit(selection: OutfitSelection): RenderOutfit {
-  const { tshirt, shirt, trouser, shorts, sweater, coat, jacket, tie, scarf, shoes, cap, bag, watch, glasses } = selection;
+  const { tshirt, shirt, trouser, belt, shorts, sweater, coat, jacket, tie, scarf, shoes, cap, bag, watch, glasses } = selection;
   const outfit: RenderOutfit = {};
 
   let tshirtVariant: 'untucked' = 'untucked';
@@ -56,6 +58,7 @@ export function resolveOutfit(selection: OutfitSelection): RenderOutfit {
   if (tshirt) outfit.tshirt = { id: tshirt, variant: tshirtVariant };
   if (shirt) outfit.shirt = { id: shirt, variant: shirtVariant };
   if (trouser) outfit.trouser = { id: trouser, variant: 'normal' };
+  if (belt) outfit.belt = { id: belt };
   if (shorts) outfit.shorts = { id: shorts, variant: 'normal' };
   if (sweater) outfit.sweater = { id: sweater };
   if (coat) outfit.coat = { id: coat };
@@ -112,6 +115,10 @@ export function resolveCombo(comboId: string | null, selectedProducts: Record<st
 
   const trouser = checkAsset('trouser', combo.items.trouser);
   if (trouser) outfit.trouser = { id: trouser, variant: 'normal' };
+
+  if (combo.items.belt) {
+    outfit.belt = { id: combo.items.belt };
+  }
 
   const shorts = checkAsset('shorts', combo.items.shorts);
   if (shorts) outfit.shorts = { id: shorts, variant: 'normal' };
